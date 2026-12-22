@@ -6,7 +6,6 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { getUserInfo } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import {
   DashboardLayout as DashboardLayoutBase,
   type DashboardLayoutProps as DashboardLayoutPropsBase,
@@ -14,6 +13,7 @@ import {
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/icons/Logo";
 import { LogoType } from "@/components/icons/LogoType";
+import { getUserInfo } from "@/modules/auth/user";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { MenuLinks } from "@/routes/~_dashboard/MenuLinks";
 import { User } from "@/routes/~_dashboard/User";

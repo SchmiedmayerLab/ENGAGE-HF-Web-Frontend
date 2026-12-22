@@ -8,9 +8,9 @@
 
 import { DropdownMenuItem } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
 import { toast } from "@schmiedmayerlab/grove-design-system/components/Toaster";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { useRouter } from "@tanstack/react-router";
 import { ShieldX, ShieldCheck } from "lucide-react";
+import { getUserName } from "@/modules/auth/user";
 import { callables } from "@/modules/firebase/app";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { type SharedUser } from "@/modules/user/table";

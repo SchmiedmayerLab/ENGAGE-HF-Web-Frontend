@@ -12,12 +12,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
-import {
-  getUserName,
-  type UserInfo,
-} from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { UserMenuItem } from "@schmiedmayerlab/grove-design-system/molecules/DashboardLayout";
 import { LogOut } from "lucide-react";
+import { getUserName, type UserInfo } from "@/modules/auth/user";
 import { auth } from "@/modules/firebase/app";
 
 interface UserProps {

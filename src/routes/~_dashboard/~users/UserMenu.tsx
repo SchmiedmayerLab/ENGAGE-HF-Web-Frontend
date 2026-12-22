@@ -9,11 +9,11 @@
 import { deleteDoc } from "@firebase/firestore";
 import { RowDropdownMenu } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { DropdownMenuItem } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { ConfirmDeleteDialog } from "@schmiedmayerlab/grove-design-system/molecules/ConfirmDeleteDialog";
 import { useOpenState } from "@schmiedmayerlab/grove-design-system/utils/useOpenState";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Pencil, Trash } from "lucide-react";
+import { getUserName } from "@/modules/auth/user";
 import { callables, docRefs } from "@/modules/firebase/app";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { routes } from "@/modules/routes";

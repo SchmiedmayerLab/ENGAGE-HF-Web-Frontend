@@ -17,13 +17,13 @@ import {
   dateTimeColumn,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { combineQueries } from "@schmiedmayerlab/grove-design-system/utils/query";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { createColumnHelper } from "@tanstack/table-core";
 import { addWeeks, isBefore, isFuture } from "date-fns";
 import { Info } from "lucide-react";
 import { useMemo } from "react";
+import { getUserName } from "@/modules/auth/user";
 import { appointmentsQueries } from "@/modules/firebase/appointment";
 import { routes } from "@/modules/routes";
 import { patientsQueries } from "@/modules/user/patients";

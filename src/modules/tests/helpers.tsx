@@ -14,6 +14,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { render, type RenderOptions } from "@testing-library/react";
+import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 
 interface TestRouterProviderProps {
@@ -39,3 +40,17 @@ export const TestRouterProvider = ({ children }: TestRouterProviderProps) => {
 
 export const renderWithProviders = (node: ReactNode, options?: RenderOptions) =>
   render(<TestRouterProvider>{node}</TestRouterProvider>, options);
+
+export const renderWithMessages = (
+  node: ReactNode,
+  messages: AbstractIntlMessages,
+  options?: RenderOptions,
+) =>
+  render(node, {
+    ...options,
+    wrapper: ({ children }) => (
+      <NextIntlClientProvider locale="en" messages={messages}>
+        {children}
+      </NextIntlClientProvider>
+    ),
+  });
