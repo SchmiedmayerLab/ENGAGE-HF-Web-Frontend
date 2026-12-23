@@ -6,7 +6,8 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { getUserName } from "@/modules/auth/user";
+import type { UserInfo as AuthUserInfo } from "firebase/auth";
+import { getUserInfo, getUserName } from "@/modules/auth/user";
 
 describe("user", () => {
   describe("getUserName", () => {
@@ -42,6 +43,21 @@ describe("user", () => {
     it("responds with undefined or null if no property", () => {
       expect(getUserName({})).toBeUndefined();
       expect(getUserName({ uid: null })).toBeNull();
+    });
+  });
+
+  describe("getUserInfo", () => {
+    it("copies the profile fields of a Firebase user", () => {
+      const user: AuthUserInfo = {
+        displayName: "Ada",
+        email: "ada@example.com",
+        phoneNumber: null,
+        photoURL: null,
+        providerId: "password",
+        uid: "uid-1",
+      };
+
+      expect(getUserInfo(user)).toEqual(user);
     });
   });
 });
