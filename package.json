@@ -77,7 +77,8 @@
     "overrides": [
       "@schmiedmayerlab/grove-design-system pins zod 4.4.3, affected by GHSA-mrhx-c7xc-m3w5. Remove once a release allows zod 4.6.6 or newer.",
       "@joshwooding/vite-plugin-react-docgen-typescript, used by Storybook, requires glob 13, affected by GHSA-qxr8-q827-836c. Remove once it allows glob 14.0.6 or newer.",
-      "firebase-tools 15 requires tar 7, and its dependencies archiver, exegesis, google-gax, and gaxios require glob 10 and uuid 9. Fixes for their advisories exist only in newer majors. Remove tar and uuid with firebase-tools 16, whose emulators require Java 25, and glob once archiver and exegesis allow glob 14."
+      "firebase-tools 15 requires tar 7, and its dependency gaxios requires uuid 9. Fixes for their advisories exist only in newer majors. Remove both overrides with firebase-tools 16, whose emulators require Java 25.",
+      "archiver, exegesis, and google-gax, used by firebase-tools, require glob 10, whose minimatch 9 is affected by GHSA-c859-jr93-m5j4. Remove once they allow a glob release that uses minimatch 11.0.8 or newer."
     ]
   },
   "overrides": {
