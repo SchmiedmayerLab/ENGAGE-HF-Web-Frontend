@@ -11,6 +11,7 @@ import {
   type fhirAppointmentConverter,
   type fhirCodingConverter,
   type fhirElementConverter,
+  type fhirMedicationConverter,
   type fhirMedicationRequestConverter,
   type fhirObservationConverter,
   type fhirQuestionnaireResponseConverter,
@@ -48,6 +49,8 @@ export const basicFhirCoding: FHIRCoding = {
   display: null,
   userSelected: null,
 };
+
+export type FHIRMedication = InferEncoded<typeof fhirMedicationConverter>;
 
 export type FHIRMedicationRequest = InferEncoded<
   typeof fhirMedicationRequestConverter

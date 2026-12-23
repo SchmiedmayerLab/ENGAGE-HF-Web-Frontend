@@ -24,6 +24,7 @@ export const parseMessageToLink = (message: UserMessage) => {
     const tab = actionParts.at(2);
     if (userId) {
       return routes.patients.patient(userId, "user", {
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment -- The patient route validates the tab and ignores unknown values.
         tab: tab as PatientPageTab,
       });
     }

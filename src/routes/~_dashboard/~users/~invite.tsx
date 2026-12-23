@@ -52,9 +52,10 @@ const InviteUserPage = () => {
 export const Route = createFileRoute("/_dashboard/users/invite")({
   component: InviteUserPage,
   loader: async () => ({
-    organizations: await queryClient.ensureQueryData(
-      userOrganizationQueryOptions(),
-    ),
+    organizations: await queryClient.query({
+      ...userOrganizationQueryOptions(),
+      staleTime: "static",
+    }),
   }),
   beforeLoad: () => ensureType([UserType.admin, UserType.owner]),
 });

@@ -22,8 +22,8 @@ import {
   parseInvitationToUser,
 } from "@/modules/user/queries";
 import { getTitle } from "@/utils/head";
-import { UsersTable } from "./UsersTable";
 import { DashboardLayout } from "../DashboardLayout";
+import { UsersTable } from "./UsersTable";
 
 const getAdminData = () => ({
   usersQuery: refs.users(),

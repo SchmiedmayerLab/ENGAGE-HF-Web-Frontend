@@ -31,25 +31,25 @@
     "@schmiedmayerlab/engagehf-models": "^0.14.0",
     "@schmiedmayerlab/grove-design-system": "^0.1.1",
     "@t3-oss/env-core": "^0.13.10",
-    "@tanstack/react-query": "^5.90.21",
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "^1.166.3",
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "date-fns": "^4.1.0",
-    "es-toolkit": "^1.45.1",
+    "es-toolkit": "^1.53.1",
     "firebase": "^12.10.0",
     "lucide-react": "^0.577.0",
     "next-intl": "^4",
     "react": "^19",
     "react-dom": "^19",
     "use-debounce": "^10.1.0",
-    "uuid": "^13.0.0",
-    "zod": "^4.3.6"
+    "uuid": "^14.0.3",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@schmiedmayerlab/grove-configurations": "^0.1.1",
-    "@storybook/react-vite": "^10.2.16",
+    "@storybook/react-vite": "^10.6.2",
     "@tailwindcss/postcss": "^4.2.1",
     "@tanstack/router-plugin": "^1.166.3",
     "@testing-library/jest-dom": "^6",
@@ -59,18 +59,38 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5.1.4",
-    "@vitest/coverage-v8": "^4.0.18",
+    "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^10",
     "eslint": "^10.8.0",
-    "firebase-tools": "^14.24.1",
+    "firebase-tools": "^15.40.0",
     "jsdom": "^28.1.0",
     "postcss": "^8",
     "prettier": "^3",
-    "storybook": "^10.2.16",
+    "storybook": "^10.6.2",
     "tailwindcss": "^4",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5",
-    "vite": "^7.3.1",
-    "vitest": "^4.0.18"
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "//": {
+    "overrides": [
+      "@schmiedmayerlab/grove-design-system pins zod 4.4.3, affected by GHSA-mrhx-c7xc-m3w5. Remove once a release allows zod 4.6.6 or newer.",
+      "@joshwooding/vite-plugin-react-docgen-typescript, used by Storybook, requires glob 13, affected by GHSA-qxr8-q827-836c. Remove once it allows glob 14.0.6 or newer.",
+      "firebase-tools 15 requires tar 7, and its dependencies archiver, exegesis, google-gax, and gaxios require glob 10 and uuid 9. Fixes for their advisories exist only in newer majors. Remove tar and uuid with firebase-tools 16, whose emulators require Java 25, and glob once archiver and exegesis allow glob 14."
+    ]
+  },
+  "overrides": {
+    "@schmiedmayerlab/grove-design-system": {
+      "zod": "$zod"
+    },
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.6"
+    },
+    "firebase-tools": {
+      "glob": "^14.0.6",
+      "tar": "^8.0.2",
+      "uuid": "^11.1.1"
+    }
   }
 }
