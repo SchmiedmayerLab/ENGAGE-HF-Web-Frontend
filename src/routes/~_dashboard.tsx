@@ -17,7 +17,8 @@ import { queryClient } from "@/modules/query/queryClient";
 import { DashboardLayout } from "@/routes/~_dashboard/DashboardLayout";
 
 export const Route = createFileRoute("/_dashboard")({
-  loader: () => queryClient.ensureQueryData(currentUserQueryOptions()),
+  loader: () =>
+    queryClient.query({ ...currentUserQueryOptions(), staleTime: "static" }),
   pendingComponent: () => (
     <DashboardLayout>
       <StateContainer grow className="min-h-screen">
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/_dashboard")({
         <ErrorState>
           Unhandled error happened. Please try again later.
           <br />
-          Message: {error.message}
+          Message: {error instanceof Error ? error.message : String(error)}
         </ErrorState>
       </StateContainer>
     </DashboardLayout>

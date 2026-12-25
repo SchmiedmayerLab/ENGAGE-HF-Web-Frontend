@@ -72,9 +72,10 @@ export const userOrganizationQueryOptions = () =>
   });
 
 export const getUserOrganizationsMap = async () => {
-  const organizations = await queryClient.ensureQueryData(
-    userOrganizationQueryOptions(),
-  );
+  const organizations = await queryClient.query({
+    ...userOrganizationQueryOptions(),
+    staleTime: "static",
+  });
   return new Map(
     organizations.map(
       (organization) => [organization.id, organization] as const,

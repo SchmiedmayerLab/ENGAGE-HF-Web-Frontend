@@ -113,9 +113,10 @@ export const Route = createFileRoute("/_dashboard/users/$id")({
       userId,
       authUser,
       resourceType,
-      organizations: await queryClient.ensureQueryData(
-        userOrganizationQueryOptions(),
-      ),
+      organizations: await queryClient.query({
+        ...userOrganizationQueryOptions(),
+        staleTime: "static",
+      }),
     };
   },
 });

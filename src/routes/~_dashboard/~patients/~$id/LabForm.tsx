@@ -96,7 +96,7 @@ export const LabForm = ({ observation, onSubmit }: LabFormProps) => {
               form.setValue(
                 "unit",
                 getUnitOfObservationType(
-                  type as UserObservationCollection,
+                  labFormSchema.shape.type.parse(type),
                   formUnit,
                 ).unit,
               );

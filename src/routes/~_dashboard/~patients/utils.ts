@@ -59,9 +59,10 @@ const getUserClinicians = async () => {
 
 export const getFormProps = async () => ({
   clinicians: await getUserClinicians(),
-  organizations: await queryClient.ensureQueryData(
-    userOrganizationQueryOptions(),
-  ),
+  organizations: await queryClient.query({
+    ...userOrganizationQueryOptions(),
+    staleTime: "static",
+  }),
 });
 
 export const getMedicationsData = async () => {
@@ -213,9 +214,10 @@ export const getAppointmentsData = async ({
   userId: string;
   resourceType: ResourceType;
 }) => {
-  const rawAppointments = await queryClient.ensureQueryData(
-    appointmentsQueries.list({ userId, resourceType }),
-  );
+  const rawAppointments = await queryClient.query({
+    ...appointmentsQueries.list({ userId, resourceType }),
+    staleTime: "static",
+  });
   return {
     appointments: rawAppointments.map(parseAppointment),
     userId,

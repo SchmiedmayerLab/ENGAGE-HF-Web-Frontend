@@ -67,9 +67,10 @@ export const userQueryOptions = (opts: { id: string }) =>
 
 export const getCurrentUser = async () => {
   if (!auth.currentUser) throw new Error("UNAUTHENTICATED");
-  const user = await queryClient.ensureQueryData(
-    userQueryOptions({ id: auth.currentUser.uid }),
-  );
+  const user = await queryClient.query({
+    ...userQueryOptions({ id: auth.currentUser.uid }),
+    staleTime: "static",
+  });
   return {
     currentUser: auth.currentUser,
     user,

@@ -22,7 +22,6 @@ import {
   type EnableUserOutput,
   type ExportHealthSummaryInput,
   type ExportHealthSummaryOutput,
-  type FHIRMedication,
   type GetUsersInformationInput,
   type GetUsersInformationOutput,
   type UpdateUserInformationInput,
@@ -48,6 +47,7 @@ import {
 import {
   type FHIRAllergyIntolerance,
   type FHIRAppointment,
+  type FHIRMedication,
   type FHIRMedicationRequest,
   type FHIRObservation,
   type Invitation,

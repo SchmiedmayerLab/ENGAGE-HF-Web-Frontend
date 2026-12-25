@@ -39,9 +39,13 @@ const NotificationsPage = () => {
 export const Route = createFileRoute("/_dashboard/notifications/")({
   component: NotificationsPage,
   loader: async () => {
-    const user = await queryClient.ensureQueryData(currentUserQueryOptions());
-    await queryClient.ensureQueryData(
-      notificationQueries.list({ userId: user.auth.uid }),
-    );
+    const user = await queryClient.query({
+      ...currentUserQueryOptions(),
+      staleTime: "static",
+    });
+    await queryClient.query({
+      ...notificationQueries.list({ userId: user.auth.uid }),
+      staleTime: "static",
+    });
   },
 });
