@@ -31,7 +31,7 @@ The ENGAGE-HF Web Frontend repository contains a React application built with Ty
 
 ## Getting started
 
-This project uses Node.js v22. Install Node.js, e.g. using [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating), [homebrew (for macOS)](https://formulae.brew.sh/formula/node) or the official [Node.js installer](https://nodejs.org/en/download) .
+This project uses Node.js v24. Install Node.js, e.g. using [nvm](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating), [homebrew (for macOS)](https://formulae.brew.sh/formula/node) or the official [Node.js installer](https://nodejs.org/en/download) .
 
 ### Backend
 
@@ -81,7 +81,7 @@ Unit tests run with [Vitest](https://vitest.dev):
 npm run test
 ```
 
-End-to-end tests drive the dashboard with [Playwright](https://playwright.dev) against the seeded Firebase emulators from the submodule. Build the backend once (`npm --prefix ENGAGE-HF-Firebase run prepare`), then:
+End-to-end tests drive the dashboard with [Playwright](https://playwright.dev) against the seeded Firebase emulators from the submodule. The emulators require Java 25 or newer. Build the backend once (`npm --prefix ENGAGE-HF-Firebase run prepare`), then:
 
 ```bash
 npm run test:e2e

@@ -68,7 +68,7 @@
     "overrides": [
       "@schmiedmayerlab/grove-design-system requires firebase 12, whose Firestore client pins a @grpc/grpc-js version affected by GHSA-m9gg-hp2v-232j. The override also keeps a single Firebase SDK in the app. Remove once a release allows firebase 13.",
       "@schmiedmayerlab/grove-design-system pins zod 4.4.3, affected by GHSA-mrhx-c7xc-m3w5. Remove once a release allows zod 4.6.6 or newer.",
-      "archiver and exegesis, used by firebase-tools, require glob 10, whose minimatch 9 is affected by GHSA-c859-jr93-m5j4. Remove once they allow a glob release that uses minimatch 11.0.8 or newer."
+      "archiver and exegesis, used by firebase-tools, require glob 10, which is affected by GHSA-3g3m-2fjr-6pw4 and uses minimatch 9, affected by GHSA-c859-jr93-m5j4. Remove once they allow glob 14."
     ]
   },
   "overrides": {
