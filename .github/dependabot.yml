@@ -25,6 +25,13 @@ updates:
     multi-ecosystem-group: "weekly-dependencies"
     cooldown:
       default-days: 7
+    ignore:
+      # typescript-eslint 8 requires TypeScript < 6.1.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
+      # The types follow the Node.js 24 runtime.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   # The end-to-end tests run against the backend in the ENGAGE-HF-Firebase submodule.
   - package-ecosystem: "gitsubmodule"
     directory: "/"
