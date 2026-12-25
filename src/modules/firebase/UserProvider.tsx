@@ -7,8 +7,8 @@
 //
 
 import { type UserType } from "@schmiedmayerlab/engagehf-models";
-import { getUserInfo } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { getUserInfo } from "@/modules/auth/user";
 import { getCurrentUser } from "@/modules/firebase/app";
 
 export const currentUserQueryOptions = () =>

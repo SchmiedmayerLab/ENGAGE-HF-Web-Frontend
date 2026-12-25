@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { useAuthUser } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
+import { useAuthUser } from "@/modules/auth/hooks";
 import { auth } from "@/modules/firebase/app";
 import { routes } from "@/modules/routes";
 

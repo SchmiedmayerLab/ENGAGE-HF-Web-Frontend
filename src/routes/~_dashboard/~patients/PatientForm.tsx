@@ -25,11 +25,8 @@ import {
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import {
-  getUserName,
-  type UserInfo,
-} from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { z } from "zod";
+import { getUserName, type UserInfo } from "@/modules/auth/user";
 import { type User } from "@/modules/firebase/models";
 import { type ResourceType } from "@/modules/firebase/utils";
 

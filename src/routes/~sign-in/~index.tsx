@@ -6,21 +6,22 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { SignInForm as AuthSignInForm } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   signInWithEmailAndPassword,
   signInWithPopup as firebaseSignInWithPopup,
 } from "firebase/auth";
+import { NextIntlClientProvider } from "next-intl";
 import { AsideEngageLayout } from "@/components/AsideEngageLayout";
 import { env } from "@/env";
+import { messages, SignInForm } from "@/modules/auth/SignInForm";
 import { auth, authProvider } from "@/modules/firebase/app";
 import { getTitle } from "@/utils/head";
 import johnsHopkingsLogoImg from "./johnsHopkinsLogo.png";
 import michiganLogoImg from "./michiganLogo.png";
 import stanfordLogoImg from "./stanfordLogo.png";
 
-// The design system swallows and rethrows a generic "Unknown error" for any
+// The sign-in form swallows and rethrows a generic "Unknown error" for any
 // SSO failure without logging the original error, making production
 // failures undiagnosable. Log it here before it reaches that catch block.
 const signInWithPopup: typeof firebaseSignInWithPopup = async (
@@ -38,49 +39,51 @@ const signInWithPopup: typeof firebaseSignInWithPopup = async (
 const SignIn = () => (
   <AsideEngageLayout>
     <title>{getTitle("Sign In")}</title>
-    <AuthSignInForm
-      className="mx-auto w-[350px]"
-      providers={[
-        {
-          name: "Stanford",
-          provider: authProvider.stanford,
-          icon: (
-            <img
-              src={stanfordLogoImg}
-              alt="Stanford University logo"
-              className="w-[22px]"
-            />
-          ),
-        },
-        {
-          name: "Johns Hopkins",
-          provider: authProvider.johnsHopkins,
-          icon: (
-            <img
-              src={johnsHopkingsLogoImg}
-              alt="Johns Hopkins University logo"
-              className="w-[32px]"
-            />
-          ),
-        },
-        {
-          name: "Michigan",
-          provider: authProvider.michigan,
-          icon: (
-            <img
-              src={michiganLogoImg}
-              alt="University of Michigan logo"
-              className="w-[51px]"
-            />
-          ),
-        },
-      ]}
-      enableEmailPassword={env.VITE_PUBLIC_EMAIL_PASSWORD_SIGN_IN}
-      auth={auth}
-      buttonSize="lg"
-      signInWithPopup={signInWithPopup}
-      signInWithEmailAndPassword={signInWithEmailAndPassword}
-    />
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <SignInForm
+        className="mx-auto w-[350px]"
+        providers={[
+          {
+            name: "Stanford",
+            provider: authProvider.stanford,
+            icon: (
+              <img
+                src={stanfordLogoImg}
+                alt="Stanford University logo"
+                className="w-[22px]"
+              />
+            ),
+          },
+          {
+            name: "Johns Hopkins",
+            provider: authProvider.johnsHopkins,
+            icon: (
+              <img
+                src={johnsHopkingsLogoImg}
+                alt="Johns Hopkins University logo"
+                className="w-[32px]"
+              />
+            ),
+          },
+          {
+            name: "Michigan",
+            provider: authProvider.michigan,
+            icon: (
+              <img
+                src={michiganLogoImg}
+                alt="University of Michigan logo"
+                className="w-[51px]"
+              />
+            ),
+          },
+        ]}
+        enableEmailPassword={env.VITE_PUBLIC_EMAIL_PASSWORD_SIGN_IN}
+        auth={auth}
+        buttonSize="lg"
+        signInWithPopup={signInWithPopup}
+        signInWithEmailAndPassword={signInWithEmailAndPassword}
+      />
+    </NextIntlClientProvider>
   </AsideEngageLayout>
 );
 
