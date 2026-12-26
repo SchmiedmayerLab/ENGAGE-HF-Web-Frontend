@@ -30,7 +30,7 @@
     "@schmiedmayerlab/engagehf-models": "^0.14.0",
     "@schmiedmayerlab/grove-design-system": "^0.1.1",
     "@t3-oss/env-core": "^0.13.10",
-    "@tanstack/react-query": "^5.108.8",
+    "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "^1.166.3",
     "date-fns": "^4.1.0",
     "es-toolkit": "^1.53.1",
