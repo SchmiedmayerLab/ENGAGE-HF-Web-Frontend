@@ -9,6 +9,7 @@
 import { deleteDoc } from "@firebase/firestore";
 import { Button } from "@schmiedmayerlab/grove-design-system/components/Button";
 import {
+  createDataTableColumnHelper,
   DataTable,
   dateColumn,
   RowDropdownMenu,
@@ -20,7 +21,6 @@ import {
   useStatefulOpenState,
 } from "@schmiedmayerlab/grove-design-system/utils/useOpenState";
 import { useRouter } from "@tanstack/react-router";
-import { createColumnHelper } from "@tanstack/table-core";
 import { Pencil, Plus, Trash } from "lucide-react";
 import { docRefs } from "@/modules/firebase/app";
 import {
@@ -38,7 +38,7 @@ import {
 
 interface LabsProps extends LabsData {}
 
-const columnHelper = createColumnHelper<Observation>();
+const columnHelper = createDataTableColumnHelper<Observation>();
 
 export const Labs = ({ observations, userId, resourceType }: LabsProps) => {
   const router = useRouter();
@@ -148,7 +148,7 @@ export const Labs = ({ observations, userId, resourceType }: LabsProps) => {
         header={
           <Button
             size="sm"
-            variant="secondary"
+            variant="subtle"
             className="ml-auto"
             onClick={createDialog.open}
           >

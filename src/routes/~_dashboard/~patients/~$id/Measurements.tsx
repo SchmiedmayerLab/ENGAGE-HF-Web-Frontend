@@ -7,8 +7,10 @@
 //
 
 import {
+  createDataTableColumnHelper,
   DataTable,
   dateColumn,
+  type DataTableFeatures,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import {
   Select,
@@ -17,11 +19,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@schmiedmayerlab/grove-design-system/components/Select";
-import { createColumnHelper, type Table } from "@tanstack/table-core";
+import type { Table } from "@tanstack/table-core";
 import { useMemo } from "react";
-import {
-  type MeasurementItem,
-  type MeasurementsData,
+import type {
+  MeasurementItem,
+  MeasurementsData,
 } from "@/routes/~_dashboard/~patients/utils";
 
 const columnIds = {
@@ -29,7 +31,7 @@ const columnIds = {
 } as const;
 
 interface ObservationTypeFilterProps {
-  table: Table<MeasurementItem>;
+  table: Table<DataTableFeatures, MeasurementItem>;
 }
 
 const ObservationTypeFilter = ({ table }: ObservationTypeFilterProps) => {
@@ -39,10 +41,9 @@ const ObservationTypeFilter = ({ table }: ObservationTypeFilterProps) => {
     return Array.from(types).sort((a, b) => a.localeCompare(b));
   }, [table.options.data]);
 
-  const currentFilter = table
-    .getState()
-    .columnFilters.find((filter) => filter.id === columnIds.type)?.value as
-    string | undefined;
+  const currentFilter = table.store.state.columnFilters.find(
+    (filter) => filter.id === columnIds.type,
+  )?.value as string | undefined;
 
   return (
     <div className="flex items-center gap-3">
@@ -65,7 +66,7 @@ const ObservationTypeFilter = ({ table }: ObservationTypeFilterProps) => {
           });
         }}
       >
-        <SelectTrigger className="min-w-[140px]">
+        <SelectTrigger aria-label="Type" className="min-w-[140px]">
           <SelectValue placeholder="All types" />
         </SelectTrigger>
         <SelectContent>
@@ -83,7 +84,7 @@ const ObservationTypeFilter = ({ table }: ObservationTypeFilterProps) => {
 
 interface MeasurementsProps extends MeasurementsData {}
 
-const columnHelper = createColumnHelper<MeasurementItem>();
+const columnHelper = createDataTableColumnHelper<MeasurementItem>();
 
 const valueFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 2,

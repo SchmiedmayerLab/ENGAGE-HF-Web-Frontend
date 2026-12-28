@@ -13,7 +13,7 @@ import {
 import { queryOptions } from "@tanstack/react-query";
 import { orderBy, query } from "firebase/firestore";
 import { refs } from "@/modules/firebase/app";
-import { type FHIRAppointment } from "@/modules/firebase/models";
+import type { FHIRAppointment } from "@/modules/firebase/models";
 import { getDocsData } from "@/modules/firebase/utils";
 
 export const getProviderName = (appointment: FHIRAppointment) =>

@@ -9,7 +9,7 @@
 import { Button } from "@schmiedmayerlab/grove-design-system/components/Button";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
 import { Download } from "lucide-react";
-import { type ResourceType } from "@/modules/firebase/utils";
+import type { ResourceType } from "@/modules/firebase/utils";
 import { useDownloadPatientData } from "@/modules/user/patients";
 
 interface ExportUserDataProps {
@@ -25,22 +25,25 @@ export const ExportUserData = ({
 }: ExportUserDataProps) => {
   const downloadPatientData = useDownloadPatientData();
 
-  return (
-    <Tooltip
-      open={resourceType === "invitation" ? undefined : false}
-      tooltip="This user has not logged in to the application yet"
+  const button = (
+    <Button
+      type="submit"
+      variant="subtle"
+      disabled={resourceType === "invitation"}
+      onClick={() => downloadPatientData.mutateAsync({ userId, userName })}
+      className="disabled:pointer-events-auto"
+      isPending={downloadPatientData.isPending}
     >
-      <Button
-        type="submit"
-        variant="secondary"
-        disabled={resourceType === "invitation"}
-        onClick={() => downloadPatientData.mutateAsync({ userId, userName })}
-        className="disabled:pointer-events-auto"
-        isPending={downloadPatientData.isPending}
-      >
-        <Download />
-        Export Data
-      </Button>
+      <Download />
+      Export Data
+    </Button>
+  );
+
+  return resourceType === "invitation" ? (
+    <Tooltip tooltip="This user has not logged in to the application yet">
+      {button}
     </Tooltip>
+  ) : (
+    button
   );
 };

@@ -12,7 +12,7 @@ import {
 } from "@schmiedmayerlab/grove-design-system/utils/misc";
 import { getNavigatorLanguage } from "@schmiedmayerlab/grove-design-system/utils/navigator";
 import { isNil } from "es-toolkit";
-import { type LocalizedText } from "@/modules/firebase/models";
+import type { LocalizedText } from "@/modules/firebase/models";
 
 export const createLocalizationHelpers = (locale: string) => {
   const possibleLocalesToCheck = [

@@ -11,7 +11,7 @@ import {
   type DataTableProps,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { parseNilLocalizedText } from "@/modules/firebase/localizedText";
-import { type UserMessage } from "@/modules/firebase/models";
+import type { UserMessage } from "@/modules/firebase/models";
 import { isMessageRead } from "@/modules/notifications/helpers";
 import { Notification } from "@/modules/notifications/Notification";
 import { columnHelper, columnIds } from "./helpers";

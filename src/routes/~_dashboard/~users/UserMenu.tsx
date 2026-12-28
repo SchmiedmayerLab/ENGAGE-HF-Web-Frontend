@@ -9,8 +9,8 @@
 import { deleteDoc } from "@firebase/firestore";
 import { RowDropdownMenu } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { DropdownMenuItem } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { ConfirmDeleteDialog } from "@schmiedmayerlab/grove-design-system/molecules/ConfirmDeleteDialog";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { useOpenState } from "@schmiedmayerlab/grove-design-system/utils/useOpenState";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Pencil, Trash } from "lucide-react";
@@ -18,7 +18,7 @@ import { callables, docRefs } from "@/modules/firebase/app";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { routes } from "@/modules/routes";
 import { ToggleUserDisabled } from "@/modules/user/ToggleUserDisabled";
-import { type User } from "@/routes/~_dashboard/~users/~index";
+import type { User } from "@/routes/~_dashboard/~users/~index";
 
 interface UserMenuProps {
   user: User;

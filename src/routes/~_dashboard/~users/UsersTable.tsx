@@ -8,21 +8,21 @@
 
 import { UserType } from "@schmiedmayerlab/engagehf-models";
 import {
+  createDataTableColumnHelper,
   DataTable,
   type DataTableProps,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
-import { type RequiredSome } from "@schmiedmayerlab/grove-design-system/utils/misc";
-import { createColumnHelper } from "@tanstack/table-core";
+import type { RequiredSome } from "@schmiedmayerlab/grove-design-system/utils/misc";
 import { useMemo } from "react";
 import { stringifyType } from "@/modules/firebase/role";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { routes } from "@/modules/routes";
 import { createSharedUserColumns, userColumnIds } from "@/modules/user/table";
 import { UserMenu } from "@/routes/~_dashboard/~users/UserMenu";
-import { type User } from "@/routes/~_dashboard/~users/~index";
+import type { User } from "@/routes/~_dashboard/~users/~index";
 import { useNavigateOrOpen } from "@/utils/useNavigateOrOpen";
 
-const columnHelper = createColumnHelper<User>();
+const columnHelper = createDataTableColumnHelper<User>();
 const userColumns = createSharedUserColumns<User>();
 const columns = [
   userColumns.id,
@@ -53,9 +53,9 @@ export const UsersTable = (props: UsersDataTableProps) => {
   const user = useUser();
   const visibleColumns = useMemo(
     () =>
-      user.user.type === UserType.admin ?
-        columns
-      : columns.filter((column) => column.id !== userColumnIds.organization),
+      user.user.type === UserType.admin
+        ? columns
+        : columns.filter((column) => column.id !== userColumnIds.organization),
     [user.user.type],
   );
   return (

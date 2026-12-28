@@ -8,12 +8,12 @@
 
 import { DropdownMenuItem } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
 import { toast } from "@schmiedmayerlab/grove-design-system/components/Toaster";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { useRouter } from "@tanstack/react-router";
 import { ShieldX, ShieldCheck } from "lucide-react";
 import { callables } from "@/modules/firebase/app";
 import { useUser } from "@/modules/firebase/UserProvider";
-import { type SharedUser } from "@/modules/user/table";
+import type { SharedUser } from "@/modules/user/table";
 
 interface ToggleUserDisabledProps {
   user: SharedUser;
@@ -52,16 +52,17 @@ export const ToggleUserDisabled = ({ user }: ToggleUserDisabledProps) => {
   return (
     user.resourceType === "user" && (
       <>
-        {user.disabled ?
+        {user.disabled ? (
           <DropdownMenuItem onClick={handleEnable} disabled={isSelf}>
             <ShieldCheck />
             Enable
           </DropdownMenuItem>
-        : <DropdownMenuItem onClick={handleDisable} disabled={isSelf}>
+        ) : (
+          <DropdownMenuItem onClick={handleDisable} disabled={isSelf}>
             <ShieldX />
             Disable
           </DropdownMenuItem>
-        }
+        )}
       </>
     )
   );

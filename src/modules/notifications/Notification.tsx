@@ -14,7 +14,7 @@ import {
   parseLocalizedText,
   parseNilLocalizedText,
 } from "@/modules/firebase/localizedText";
-import { type UserMessage } from "@/modules/firebase/models";
+import type { UserMessage } from "@/modules/firebase/models";
 import { useUser } from "@/modules/firebase/UserProvider";
 import {
   isMessageRead,
@@ -49,16 +49,17 @@ export const Notification = ({ notification }: NotificationProps) => {
       link={link}
       isRead={isRead}
       actions={
-        notification.isDismissible && !isRead ?
+        notification.isDismissible && !isRead ? (
           <Button
             variant="link"
+            intent="brand"
             size="xs"
-            className="pl-0!"
+            className="pl-0"
             onClick={() => markNotificationAsRead.mutate()}
           >
             Mark as read
           </Button>
-        : undefined
+        ) : undefined
       }
     />
   );

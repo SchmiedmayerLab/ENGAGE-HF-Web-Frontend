@@ -10,8 +10,8 @@ import { deleteDoc } from "@firebase/firestore";
 import { UserType } from "@schmiedmayerlab/engagehf-models";
 import { RowDropdownMenu } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { DropdownMenuItem } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { ConfirmDeleteDialog } from "@schmiedmayerlab/grove-design-system/molecules/ConfirmDeleteDialog";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { useOpenState } from "@schmiedmayerlab/grove-design-system/utils/useOpenState";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Pencil, Trash, DownloadIcon, FileUser } from "lucide-react";
@@ -23,7 +23,7 @@ import {
   useDownloadPatientHealthSummary,
 } from "@/modules/user/patients";
 import { ToggleUserDisabled } from "@/modules/user/ToggleUserDisabled";
-import { type Patient } from "@/routes/~_dashboard/~patients/~index";
+import type { Patient } from "@/routes/~_dashboard/~patients/~index";
 
 interface PatientMenuProps {
   patient: Patient;

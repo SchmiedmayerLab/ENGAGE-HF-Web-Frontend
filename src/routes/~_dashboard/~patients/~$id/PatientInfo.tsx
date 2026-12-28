@@ -16,8 +16,8 @@ import {
   FileInput,
   RefreshCw,
 } from "lucide-react";
-import { type ReactNode } from "react";
-import { type PatientInfo as PatientInfoData } from "@/routes/~_dashboard/~patients/utils";
+import type { ReactNode } from "react";
+import type { PatientInfo as PatientInfoData } from "@/routes/~_dashboard/~patients/utils";
 
 interface InfoRowProps {
   icon?: ReactNode;
@@ -27,10 +27,12 @@ interface InfoRowProps {
 
 export const InfoRow = ({ icon, label, value }: InfoRowProps) => (
   <li className="flex items-center gap-4">
-    <div className="flex-center text-muted-foreground">{icon}</div>
+    <div className="text-foreground-muted flex items-center justify-center">
+      {icon}
+    </div>
     <div className="flex flex-col gap-1 text-sm">
       <p className="leading-none font-medium">{label}</p>
-      <p className="text-muted-foreground">{value}</p>
+      <p className="text-foreground-muted">{value}</p>
     </div>
   </li>
 );

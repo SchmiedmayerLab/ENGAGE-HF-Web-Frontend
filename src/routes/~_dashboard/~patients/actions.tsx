@@ -21,11 +21,11 @@ import {
   basicFhirCoding,
   type FHIRObservation,
 } from "@/modules/firebase/models";
-import { type ResourceType } from "@/modules/firebase/utils";
+import type { ResourceType } from "@/modules/firebase/utils";
 import { getUnitOfObservationType } from "@/routes/~_dashboard/~patients/clientUtils";
-import { type AllergyFormSchema } from "@/routes/~_dashboard/~patients/~$id/AllergyForm";
-import { type AppointmentFormSchema } from "@/routes/~_dashboard/~patients/~$id/AppointmentForm";
-import { type LabFormSchema } from "@/routes/~_dashboard/~patients/~$id/LabForm";
+import type { AllergyFormSchema } from "@/routes/~_dashboard/~patients/~$id/AllergyForm";
+import type { AppointmentFormSchema } from "@/routes/~_dashboard/~patients/~$id/AppointmentForm";
+import type { LabFormSchema } from "@/routes/~_dashboard/~patients/~$id/LabForm";
 
 export const getObservationData = (payload: LabFormSchema): FHIRObservation => {
   const unit = getUnitOfObservationType(payload.type, payload.unit);
@@ -100,9 +100,9 @@ const getAllergyData = (payload: AllergyFormSchema) => ({
   meta: null,
   type: allergyIntoleranceTypes[payload.type],
   criticality:
-    payload.type === AllergyType.severeAllergy ?
-      FHIRAllergyIntoleranceCriticality.high
-    : null,
+    payload.type === AllergyType.severeAllergy
+      ? FHIRAllergyIntoleranceCriticality.high
+      : null,
   code: {
     text: null,
     coding: [

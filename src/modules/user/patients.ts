@@ -17,7 +17,7 @@ import { kebabCase } from "es-toolkit";
 import { type Query, query, where } from "firebase/firestore";
 import { useState } from "react";
 import { callables, getCurrentUser, refs } from "@/modules/firebase/app";
-import { type Invitation, type User } from "@/modules/firebase/models";
+import type { Invitation, User } from "@/modules/firebase/models";
 import { mapAuthData } from "@/modules/firebase/user";
 import { getDocsData } from "@/modules/firebase/utils";
 import {

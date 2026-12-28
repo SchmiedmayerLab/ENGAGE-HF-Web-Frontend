@@ -18,7 +18,7 @@ on:
         description: |
           The GitHub deployment environment.
         required: true
-        default: 'development'
+        default: "development"
         type: choice
         options:
           - development
@@ -80,9 +80,9 @@ jobs:
     permissions:
       contents: read
     with:
-      customcommand: 'npm ci'
+      customcommand: "npm ci"
       environment: ${{ needs.determineenvironment.outputs.environment }}
-      arguments: '--project ${{ needs.vars.outputs.FIREBASE_PROJECT_ID }}'
+      arguments: "--project ${{ needs.vars.outputs.FIREBASE_PROJECT_ID }}"
     secrets:
       GOOGLE_APPLICATION_CREDENTIALS_BASE64: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_BASE64 }}
       ENV_FILE: |

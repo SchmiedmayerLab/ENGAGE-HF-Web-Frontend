@@ -11,7 +11,7 @@ import {
   FHIRAllergyIntoleranceType,
   UserType,
 } from "@schmiedmayerlab/engagehf-models";
-import { type Nil } from "@schmiedmayerlab/grove-design-system/utils/misc";
+import type { Nil } from "@schmiedmayerlab/grove-design-system/utils/misc";
 import { groupBy } from "es-toolkit";
 import { limit, orderBy, query, where } from "firebase/firestore";
 import { AllergyType } from "@/modules/firebase/allergy";
@@ -20,7 +20,7 @@ import {
   appointmentsQueries,
   parseAppointment,
 } from "@/modules/firebase/appointment";
-import { type FHIRAllergyIntolerance } from "@/modules/firebase/models";
+import type { FHIRAllergyIntolerance } from "@/modules/firebase/models";
 import { mapAuthData } from "@/modules/firebase/user";
 import {
   getDocsData,
@@ -121,8 +121,8 @@ export const getMedicationsData = async () => {
         }))
         .sort((a, b) => {
           const name = a.name.localeCompare(b.name);
-          return name === 0 ?
-              (a.ingredients.at(0)?.strength ?? 0) -
+          return name === 0
+            ? (a.ingredients.at(0)?.strength ?? 0) -
                 (b.ingredients.at(0)?.strength ?? 0)
             : name;
         }),

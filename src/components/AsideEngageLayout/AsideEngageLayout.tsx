@@ -11,7 +11,7 @@ import {
   AsideBrandLayoutMain,
   AsideBrandLayoutRoot,
 } from "@schmiedmayerlab/grove-design-system/molecules/AsideBrandLayout";
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Logo } from "@/components/icons/Logo";
 import { LogoType } from "@/components/icons/LogoType";
 
@@ -22,21 +22,21 @@ interface AsideEngageLayoutProps {
 export const AsideEngageLayout = ({ children }: AsideEngageLayoutProps) => (
   <AsideBrandLayoutRoot>
     <AsideBrandLayoutAside>
-      <div className="flex-center text-primary gap-6">
-        <div className="flex-center bg-primary size-20 rounded-lg">
-          <Logo className="w-10 text-white" />
+      <div className="text-brand-text flex items-center justify-center gap-6">
+        <div className="bg-brand-solid flex size-20 items-center justify-center rounded-lg">
+          <Logo className="text-brand-on-solid w-10" />
         </div>
         <LogoType className="h-auto w-48" />
       </div>
       <img
-        src="/stanfordmedicine-light.png"
+        src="/stanfordmedicine-light.svg"
         alt="Stanford Medicine"
-        className="theme-light-only w-72"
+        className="theme-light-only w-48"
       />
       <img
-        src="/stanfordmedicine-dark.png"
+        src="/stanfordmedicine-dark.svg"
         alt="Stanford Medicine"
-        className="theme-dark-only w-72"
+        className="theme-dark-only w-48"
       />
     </AsideBrandLayoutAside>
     <AsideBrandLayoutMain>{children}</AsideBrandLayoutMain>

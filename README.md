@@ -35,7 +35,7 @@ This project uses Node.js v24. Install Node.js, e.g. using [nvm](https://github.
 
 ### Backend
 
-In order to use Web Frontend, you need to use actual Firebase environment or Emulator with seeded data. For developing locally, it's best to use the Emulator, provided by the [ENGAGE-HF-Firebase](https://github.com/SchmiedmayerLab/ENGAGE-HF-Firebase) submodule in the *ENGAGE-HF-Firebase* folder.
+In order to use Web Frontend, you need to use actual Firebase environment or Emulator with seeded data. For developing locally, it's best to use the Emulator, provided by the [ENGAGE-HF-Firebase](https://github.com/SchmiedmayerLab/ENGAGE-HF-Firebase) submodule in the _ENGAGE-HF-Firebase_ folder.
 
 1. Clone this repository with submodules, or fetch the submodule in an existing checkout:
 
@@ -107,7 +107,7 @@ This project is licensed under the MIT License. See [LICENSE.md](LICENSE.md) for
 
 ## Citation
 
-If you use this software, please cite it using the metadata in [CITATION.cff](CITATION.cff), which GitHub surfaces through the [*Cite this repository*](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) button.
+If you use this software, please cite it using the metadata in [CITATION.cff](CITATION.cff), which GitHub surfaces through the [_Cite this repository_](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files) button.
 
 ## Our Research
 

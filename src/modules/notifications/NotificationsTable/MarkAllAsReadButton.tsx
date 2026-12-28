@@ -11,7 +11,7 @@ import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip
 import { useMutation } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { callables } from "@/modules/firebase/app";
-import { type UserMessage } from "@/modules/firebase/models";
+import type { UserMessage } from "@/modules/firebase/models";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { isMessageRead } from "@/modules/notifications/helpers";
 import { useNotificationActions } from "@/modules/notifications/queries";
@@ -48,20 +48,21 @@ export const MarkAllAsReadButton = ({
     onSuccess: invalidateUserNotifications,
   });
 
-  return (
-    <Tooltip
-      tooltip="No unread notifications"
-      open={hasDismissibleNotifications ? false : undefined}
+  const button = (
+    <Button
+      size="sm"
+      onClick={() => markNotificationsAsRead.mutate()}
+      isPending={markNotificationsAsRead.isPending}
+      disabled={!hasDismissibleNotifications}
+      className="disabled:pointer-events-auto"
     >
-      <Button
-        size="sm"
-        onClick={() => markNotificationsAsRead.mutate()}
-        isPending={markNotificationsAsRead.isPending}
-        disabled={!hasDismissibleNotifications}
-        className="disabled:pointer-events-auto"
-      >
-        Mark all as read
-      </Button>
-    </Tooltip>
+      Mark all as read
+    </Button>
+  );
+
+  return !hasDismissibleNotifications ? (
+    <Tooltip tooltip="No unread notifications">{button}</Tooltip>
+  ) : (
+    button
   );
 };

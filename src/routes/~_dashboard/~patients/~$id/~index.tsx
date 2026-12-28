@@ -15,9 +15,9 @@ import {
   TabsTrigger,
 } from "@schmiedmayerlab/grove-design-system/components/Tabs";
 import { toast } from "@schmiedmayerlab/grove-design-system/components/Toaster";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { PageTitle } from "@schmiedmayerlab/grove-design-system/molecules/DashboardLayout";
 import { syncData } from "@schmiedmayerlab/grove-design-system/utils/data";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { Contact } from "lucide-react";
 import { z } from "zod";
@@ -319,28 +319,25 @@ export const Route = createFileRoute("/_dashboard/patients/$id/")({
     const isPermanentInvitation =
       resourceType === "invitation" && user.permanent;
 
-    const medications: MedicationsData =
-      isPermanentInvitation ? { medications: [] } : await getMedicationsData();
+    const medications: MedicationsData = isPermanentInvitation
+      ? { medications: [] }
+      : await getMedicationsData();
     const formProps = await getFormProps();
     const userMedications: Awaited<ReturnType<typeof getUserMedications>> =
-      isPermanentInvitation ?
-        []
-      : await getUserMedications({ userId, resourceType });
-    const allergiesData: AllergiesData =
-      isPermanentInvitation ?
-        { allergyIntolerances: [], userId, resourceType }
+      isPermanentInvitation
+        ? []
+        : await getUserMedications({ userId, resourceType });
+    const allergiesData: AllergiesData = isPermanentInvitation
+      ? { allergyIntolerances: [], userId, resourceType }
       : await getAllergiesData({ userId, resourceType });
-    const labsData: LabsData =
-      isPermanentInvitation ?
-        { observations: [], userId, resourceType }
+    const labsData: LabsData = isPermanentInvitation
+      ? { observations: [], userId, resourceType }
       : await getLabsData({ userId, resourceType });
-    const appointmentsData: AppointmentsData =
-      isPermanentInvitation ?
-        { appointments: [], userId, resourceType }
+    const appointmentsData: AppointmentsData = isPermanentInvitation
+      ? { appointments: [], userId, resourceType }
       : await getAppointmentsData({ userId, resourceType });
-    const measurementsData: MeasurementsData =
-      isPermanentInvitation ?
-        { observations: [], userId, resourceType }
+    const measurementsData: MeasurementsData = isPermanentInvitation
+      ? { observations: [], userId, resourceType }
       : await getMeasurementsData({ userId, resourceType });
 
     return {

@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: MIT
 //
 
-module.exports = {
+export default {
   plugins: {
     "@tailwindcss/postcss": {},
   },

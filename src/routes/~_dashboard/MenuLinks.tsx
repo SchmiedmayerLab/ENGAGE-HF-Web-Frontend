@@ -20,8 +20,9 @@ export const MenuLinks = () => {
 
   const hrefProps = (href: string, exact = false) => ({
     href,
-    isActive:
-      exact ? location.pathname === href : location.pathname.startsWith(href),
+    isActive: exact
+      ? location.pathname === href
+      : location.pathname.startsWith(href),
   });
 
   const { hasUnreadNotification } = useHasUnreadNotification();

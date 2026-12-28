@@ -45,7 +45,7 @@ import { v4 as uuid } from "uuid";
 import { z } from "zod";
 import { useMedicationsMap } from "@/routes/~_dashboard/~patients/clientUtils";
 import { MedicationSelect } from "@/routes/~_dashboard/~patients/MedicationSelect";
-import { type MedicationsData } from "@/routes/~_dashboard/~patients/utils";
+import type { MedicationsData } from "@/routes/~_dashboard/~patients/utils";
 
 export const quantityOptions = [
   { label: "0.25 tbl.", value: 0.25 },
@@ -163,7 +163,7 @@ export const Medications = ({
   return (
     <Card>
       <header className="my-4 flex justify-end gap-2 px-4">
-        <Button size="sm" variant="secondary" onClick={addMedication}>
+        <Button size="sm" variant="subtle" onClick={addMedication}>
           <Plus />
           Add medication
         </Button>
@@ -176,11 +176,12 @@ export const Medications = ({
         prefix="Saving medications failed. "
         formError={form.formError}
       />
-      {formValues.medications.length === 0 ?
+      {formValues.medications.length === 0 ? (
         <StateContainer>
           <EmptyState entityName="medications" />
         </StateContainer>
-      : <Table className="table-fixed">
+      ) : (
+        <Table className="table-fixed">
           <TableHeader>
             <TableRow isHoverable={false}>
               <TableCell>Medication</TableCell>
@@ -198,9 +199,8 @@ export const Medications = ({
               const selectedMedication = medicationsMap.get(
                 medicationValue.medication,
               );
-              const selectedDrug =
-                isDrugSelected ?
-                  selectedMedication?.drugs.find(
+              const selectedDrug = isDrugSelected
+                ? selectedMedication?.drugs.find(
                     (drug) => drug.id === medicationValue.drug,
                   )
                 : undefined;
@@ -272,7 +272,7 @@ export const Medications = ({
                           }}
                           {...field}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Drug">
                             <SelectValue placeholder="Drug" />
                           </SelectTrigger>
                           <SelectContent>
@@ -303,7 +303,7 @@ export const Medications = ({
                           }
                           value={String(field.value)}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Quantity">
                             <SelectValue placeholder="Quantity" />
                           </SelectTrigger>
                           <SelectContent>
@@ -336,7 +336,7 @@ export const Medications = ({
                           }
                           value={String(field.value)}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Frequency">
                             <SelectValue placeholder="Frequency" />
                           </SelectTrigger>
                           <SelectContent>
@@ -397,7 +397,7 @@ export const Medications = ({
                         variant="ghost"
                         onClick={removeMedication}
                       >
-                        <Trash className="text-destructive size-4" />
+                        <Trash className="text-danger-text size-4" />
                       </Button>
                     </Tooltip>
                   </TableCell>
@@ -406,7 +406,7 @@ export const Medications = ({
             })}
           </TableBody>
         </Table>
-      }
+      )}
     </Card>
   );
 };

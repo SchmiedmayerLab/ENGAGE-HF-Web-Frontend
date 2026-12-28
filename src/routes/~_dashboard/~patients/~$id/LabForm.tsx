@@ -62,9 +62,8 @@ export const LabForm = ({ observation, onSubmit }: LabFormProps) => {
     formSchema: labFormSchema,
     defaultValues: {
       type: defaultType,
-      effectiveDateTime:
-        observation?.effectiveDateTime ?
-          new Date(observation.effectiveDateTime)
+      effectiveDateTime: observation?.effectiveDateTime
+        ? new Date(observation.effectiveDateTime)
         : initialEffectiveDateTime,
       unit: observation?.unit ?? getUnitOfObservationType(defaultType).unit,
       value: observation?.value ?? undefined,
@@ -121,7 +120,7 @@ export const LabForm = ({ observation, onSubmit }: LabFormProps) => {
         name="unit"
         label="Unit"
         render={({ field }) => (
-          <Select {...field} search key={formType}>
+          <Select key={formType} {...field} search>
             <SelectTrigger>
               <SelectValue placeholder="Unit" />
             </SelectTrigger>
@@ -159,6 +158,12 @@ export const LabForm = ({ observation, onSubmit }: LabFormProps) => {
             mode="single"
             selected={field.value}
             onSelect={(date) => field.onChange(date)}
+            id={field.id}
+            ref={field.ref}
+            onBlur={field.onBlur}
+            aria-invalid={field["aria-invalid"]}
+            aria-describedby={field["aria-describedby"]}
+            aria-labelledby={field["aria-labelledby"]}
             defaultMonth={field.value}
             endMonth={new Date()}
             hidden={{

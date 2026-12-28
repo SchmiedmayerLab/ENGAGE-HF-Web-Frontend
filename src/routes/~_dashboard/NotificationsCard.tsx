@@ -52,8 +52,9 @@ export const NotificationsCard = () => {
       </Async>
       <Button
         asChild
-        variant="ghostPrimary"
-        className="hover:bg-accent/50! mt-auto h-16! w-full rounded-none! border-t"
+        variant="ghost"
+        intent="brand"
+        className="mt-auto h-16 w-full rounded-none border-t"
       >
         <Link to={routes.notifications}>View all notifications</Link>
       </Button>

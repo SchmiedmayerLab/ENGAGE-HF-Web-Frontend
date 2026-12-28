@@ -24,11 +24,15 @@ export const NotFound = (props: NotFoundProps) => {
 
   const notFound = <NotFoundBase {...props} />;
 
-  return userQuery.data ?
-      <DashboardLayout
-        title={<PageTitle title="Not Found" icon={<RouteOff />} />}
-      >
-        {notFound}
-      </DashboardLayout>
-    : <div className="flex-center min-h-screen">{notFound}</div>;
+  return userQuery.data ? (
+    <DashboardLayout
+      title={<PageTitle title="Not Found" icon={<RouteOff />} />}
+    >
+      {notFound}
+    </DashboardLayout>
+  ) : (
+    <div className="flex min-h-screen items-center justify-center">
+      {notFound}
+    </div>
+  );
 };

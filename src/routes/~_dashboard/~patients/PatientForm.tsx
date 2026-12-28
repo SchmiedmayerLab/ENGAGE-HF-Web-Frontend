@@ -20,24 +20,21 @@ import {
 } from "@schmiedmayerlab/grove-design-system/components/Select";
 import { SideLabel } from "@schmiedmayerlab/grove-design-system/components/SideLabel";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
+import type { UserInfo } from "@schmiedmayerlab/grove-design-system/firebase";
 import {
   Field,
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import {
-  getUserName,
-  type UserInfo,
-} from "@schmiedmayerlab/grove-design-system/modules/auth";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { z } from "zod";
-import { type User } from "@/modules/firebase/models";
-import { type ResourceType } from "@/modules/firebase/utils";
+import type { User } from "@/modules/firebase/models";
+import type { ResourceType } from "@/modules/firebase/utils";
 
 export const getPatientFormSchema = (isEmailRequired: boolean) =>
   z.object({
-    email:
-      isEmailRequired ?
-        z.email().min(1, "Email is required")
+    email: isEmailRequired
+      ? z.email().min(1, "Email is required")
       : z.string().optional(),
     displayName: z.string(),
     clinician: z.string().min(1, "Clinician is required"),
@@ -104,8 +101,9 @@ export const PatientForm = ({
       email: userInfo?.email ?? "",
       displayName: userInfo?.displayName ?? "",
       clinician: user?.clinician ?? clinicianPreselectId ?? "",
-      dateOfBirth:
-        user?.dateOfBirth ? parseDateOfBirth(user.dateOfBirth) : undefined,
+      dateOfBirth: user?.dateOfBirth
+        ? parseDateOfBirth(user.dateOfBirth)
+        : undefined,
       providerName: user?.providerName ?? "",
       selfManaged: user?.selfManaged ?? false,
       permanent: isPermanentInvitation ?? false,
@@ -158,6 +156,12 @@ export const PatientForm = ({
               mode="single"
               selected={field.value}
               onSelect={(date) => field.onChange(date)}
+              id={field.id}
+              ref={field.ref}
+              onBlur={field.onBlur}
+              aria-invalid={field["aria-invalid"]}
+              aria-describedby={field["aria-describedby"]}
+              aria-labelledby={field["aria-labelledby"]}
               defaultMonth={field.value}
               endMonth={new Date()}
               hidden={{

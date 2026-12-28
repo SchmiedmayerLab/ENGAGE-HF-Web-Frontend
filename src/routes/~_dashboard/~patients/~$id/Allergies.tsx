@@ -9,6 +9,7 @@
 import { deleteDoc } from "@firebase/firestore";
 import { Button } from "@schmiedmayerlab/grove-design-system/components/Button";
 import {
+  createDataTableColumnHelper,
   DataTable,
   RowDropdownMenu,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
@@ -19,7 +20,6 @@ import {
   useStatefulOpenState,
 } from "@schmiedmayerlab/grove-design-system/utils/useOpenState";
 import { useRouter } from "@tanstack/react-router";
-import { createColumnHelper } from "@tanstack/table-core";
 import { Pencil, Plus, Trash } from "lucide-react";
 import { stringifyAllergyType } from "@/modules/firebase/allergy";
 import { docRefs } from "@/modules/firebase/app";
@@ -32,15 +32,11 @@ import {
   AllergyFormDialog,
   type AllergyFormSchema,
 } from "@/routes/~_dashboard/~patients/~$id/AllergyForm";
-import {
-  type AllergiesData,
-  type Allergy,
-  type MedicationsData,
-} from "../utils";
+import type { AllergiesData, Allergy, MedicationsData } from "../utils";
 
 interface AllergiesProps extends AllergiesData, MedicationsData {}
 
-const columnHelper = createColumnHelper<Allergy>();
+const columnHelper = createDataTableColumnHelper<Allergy>();
 
 export const Allergies = ({
   medications,
@@ -155,7 +151,7 @@ export const Allergies = ({
         header={
           <Button
             size="sm"
-            variant="secondary"
+            variant="subtle"
             className="ml-auto"
             onClick={createDialog.open}
           >
