@@ -127,12 +127,12 @@ const invitationPrefix = "invitation-";
  * It's necessary to prefix invitation id, because user id and invitation id are not guaranteed to be distinct
  * */
 export const parseUserId = (userId: string) =>
-  userId.startsWith(invitationPrefix) ?
-    {
-      userId: userId.slice(invitationPrefix.length),
-      resourceType: "invitation" as const,
-    }
-  : { userId, resourceType: "user" as const };
+  userId.startsWith(invitationPrefix)
+    ? {
+        userId: userId.slice(invitationPrefix.length),
+        resourceType: "invitation" as const,
+      }
+    : { userId, resourceType: "user" as const };
 
 export const getUserData = async (
   userId: string,
@@ -140,9 +140,9 @@ export const getUserData = async (
   validUserTypes: UserType[],
 ) => {
   const data =
-    resourceType === "invitation" ?
-      await getUserInvitationData(userId)
-    : await getUserAuthData(userId);
+    resourceType === "invitation"
+      ? await getUserInvitationData(userId)
+      : await getUserAuthData(userId);
   return data && validUserTypes.includes(data.user.type) ? data : null;
 };
 

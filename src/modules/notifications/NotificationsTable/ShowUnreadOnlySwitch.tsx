@@ -28,9 +28,9 @@ export const ShowUnreadOnlySwitch = ({ table }: ShowUnreadOnlySwitchProps) => {
         checked={showsUnreadOnly}
         onCheckedChange={() =>
           table.setColumnFilters((filters) =>
-            showsUnreadOnly ?
-              filters.filter((filter) => filter.id !== columnIds.isRead)
-            : [...filters, { id: columnIds.isRead, value: false }],
+            showsUnreadOnly
+              ? filters.filter((filter) => filter.id !== columnIds.isRead)
+              : [...filters, { id: columnIds.isRead, value: false }],
           )
         }
       />

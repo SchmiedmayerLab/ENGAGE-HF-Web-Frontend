@@ -33,9 +33,8 @@ import type { ResourceType } from "@/modules/firebase/utils";
 
 export const getPatientFormSchema = (isEmailRequired: boolean) =>
   z.object({
-    email:
-      isEmailRequired ?
-        z.email().min(1, "Email is required")
+    email: isEmailRequired
+      ? z.email().min(1, "Email is required")
       : z.string().optional(),
     displayName: z.string(),
     clinician: z.string().min(1, "Clinician is required"),
@@ -102,8 +101,9 @@ export const PatientForm = ({
       email: userInfo?.email ?? "",
       displayName: userInfo?.displayName ?? "",
       clinician: user?.clinician ?? clinicianPreselectId ?? "",
-      dateOfBirth:
-        user?.dateOfBirth ? parseDateOfBirth(user.dateOfBirth) : undefined,
+      dateOfBirth: user?.dateOfBirth
+        ? parseDateOfBirth(user.dateOfBirth)
+        : undefined,
       providerName: user?.providerName ?? "",
       selfManaged: user?.selfManaged ?? false,
       permanent: isPermanentInvitation ?? false,

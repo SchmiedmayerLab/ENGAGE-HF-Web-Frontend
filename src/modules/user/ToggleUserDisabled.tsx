@@ -52,16 +52,17 @@ export const ToggleUserDisabled = ({ user }: ToggleUserDisabledProps) => {
   return (
     user.resourceType === "user" && (
       <>
-        {user.disabled ?
+        {user.disabled ? (
           <DropdownMenuItem onClick={handleEnable} disabled={isSelf}>
             <ShieldCheck />
             Enable
           </DropdownMenuItem>
-        : <DropdownMenuItem onClick={handleDisable} disabled={isSelf}>
+        ) : (
+          <DropdownMenuItem onClick={handleDisable} disabled={isSelf}>
             <ShieldX />
             Disable
           </DropdownMenuItem>
-        }
+        )}
       </>
     )
   );

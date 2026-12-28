@@ -121,8 +121,8 @@ export const getMedicationsData = async () => {
         }))
         .sort((a, b) => {
           const name = a.name.localeCompare(b.name);
-          return name === 0 ?
-              (a.ingredients.at(0)?.strength ?? 0) -
+          return name === 0
+            ? (a.ingredients.at(0)?.strength ?? 0) -
                 (b.ingredients.at(0)?.strength ?? 0)
             : name;
         }),

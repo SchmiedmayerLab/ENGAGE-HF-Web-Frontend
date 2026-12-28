@@ -69,9 +69,9 @@ export const UserForm = ({
       displayName: userInfo?.displayName ?? "",
       type: type ?? UserType.clinician,
       organizationId:
-        (authUser.user.type === UserType.owner ?
-          authUser.user.organization
-        : user?.organization) ?? null,
+        (authUser.user.type === UserType.owner
+          ? authUser.user.organization
+          : user?.organization) ?? null,
     },
   });
 

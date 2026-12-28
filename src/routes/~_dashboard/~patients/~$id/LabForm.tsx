@@ -62,9 +62,8 @@ export const LabForm = ({ observation, onSubmit }: LabFormProps) => {
     formSchema: labFormSchema,
     defaultValues: {
       type: defaultType,
-      effectiveDateTime:
-        observation?.effectiveDateTime ?
-          new Date(observation.effectiveDateTime)
+      effectiveDateTime: observation?.effectiveDateTime
+        ? new Date(observation.effectiveDateTime)
         : initialEffectiveDateTime,
       unit: observation?.unit ?? getUnitOfObservationType(defaultType).unit,
       value: observation?.value ?? undefined,
@@ -121,7 +120,7 @@ export const LabForm = ({ observation, onSubmit }: LabFormProps) => {
         name="unit"
         label="Unit"
         render={({ field }) => (
-          <Select {...field} search key={formType}>
+          <Select key={formType} {...field} search>
             <SelectTrigger>
               <SelectValue placeholder="Unit" />
             </SelectTrigger>

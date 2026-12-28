@@ -327,8 +327,8 @@ export const getCallables = (functions: Functions) => ({
 export const getDocData = async <T>(reference: DocumentReference<T>) => {
   const doc = await getDoc(reference);
   const data = doc.data();
-  return data ?
-      {
+  return data
+    ? {
         ...data,
         id: doc.id,
       }

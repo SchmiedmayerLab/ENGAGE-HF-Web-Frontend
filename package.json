@@ -1,30 +1,29 @@
 {
   "name": "engagehfwebfrontend",
   "version": "0.1.0",
-  "license": "MIT",
+  "private": true,
   "description": "Schmiedmayer Lab ENGAGE-HF Web Frontend",
   "keywords": [
     "Stanford"
   ],
-  "packageManager": "npm@11.12.1",
-  "engines": {
-    "node": "24"
-  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/SchmiedmayerLab/ENGAGE-HF-Web-Frontend"
   },
-  "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "lint:ci": "eslint --output-file eslint_report.json --format json .",
+    "lint": "oxlint && eslint .",
+    "lint:fix": "oxlint --fix && eslint --fix .",
+    "lint:ci": "oxfmt --check && oxlint --deny-warnings --format=github && eslint --output-file eslint_report.json --format json .",
     "test": "vitest run --coverage",
-    "prepush": "npm run lint:fix && tsc --noEmit",
+    "prepush": "npm run lint:fix && npm run format && tsc --noEmit",
     "test:e2e": "firebase emulators:exec --project demo-engage-hf -c ./ENGAGE-HF-Firebase/firebase.json --only auth,firestore,functions,storage 'npm run test:e2e:seed && playwright test'",
-    "test:e2e:seed": "curl -fsS -X PUT localhost:4400/functions/disableBackgroundTriggers 1>/dev/null && curl -fsS --location \"http://localhost:5001/demo-engage-hf/us-central1/defaultSeed\" --header \"Content-Type: application/json\" --data \"{\\\"staticData\\\": {}}\" 1>/dev/null && curl -fsS -X PUT localhost:4400/functions/enableBackgroundTriggers 1>/dev/null"
+    "test:e2e:seed": "curl -fsS -X PUT localhost:4400/functions/disableBackgroundTriggers 1>/dev/null && curl -fsS --location \"http://localhost:5001/demo-engage-hf/us-central1/defaultSeed\" --header \"Content-Type: application/json\" --data \"{\\\"staticData\\\": {}}\" 1>/dev/null && curl -fsS -X PUT localhost:4400/functions/enableBackgroundTriggers 1>/dev/null",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
     "@schmiedmayerlab/engagehf-models": "^0.14.0",
@@ -55,26 +54,31 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.8.0",
-    "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-import-x": "^4.20.2",
     "eslint-plugin-sonarjs": "4.2.3",
     "firebase-tools": "^16.0.1",
     "jsdom": "^31.3.0",
-    "prettier": "^3",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "tailwindcss": "^4",
     "typescript": "^6",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
-  "//": {
-    "overrides": [
-      "archiver and exegesis, used by firebase-tools, require glob 10, which is affected by GHSA-3g3m-2fjr-6pw4 and uses minimatch 9, affected by GHSA-c859-jr93-m5j4. Remove once they allow glob 14."
-    ]
-  },
   "overrides": {
     "firebase-tools": {
       "glob": "^14.0.6"
     }
+  },
+  "engines": {
+    "node": "24"
+  },
+  "packageManager": "npm@11.12.1",
+  "//": {
+    "overrides": [
+      "archiver and exegesis, used by firebase-tools, require glob 10, which is affected by GHSA-3g3m-2fjr-6pw4 and uses minimatch 9, affected by GHSA-c859-jr93-m5j4. Remove once they allow glob 14."
+    ]
   }
 }

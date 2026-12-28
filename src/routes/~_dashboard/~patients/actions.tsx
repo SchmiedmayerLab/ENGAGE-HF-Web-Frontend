@@ -100,9 +100,9 @@ const getAllergyData = (payload: AllergyFormSchema) => ({
   meta: null,
   type: allergyIntoleranceTypes[payload.type],
   criticality:
-    payload.type === AllergyType.severeAllergy ?
-      FHIRAllergyIntoleranceCriticality.high
-    : null,
+    payload.type === AllergyType.severeAllergy
+      ? FHIRAllergyIntoleranceCriticality.high
+      : null,
   code: {
     text: null,
     coding: [

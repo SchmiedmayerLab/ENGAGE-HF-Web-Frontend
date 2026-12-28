@@ -49,7 +49,7 @@ export const Notification = ({ notification }: NotificationProps) => {
       link={link}
       isRead={isRead}
       actions={
-        notification.isDismissible && !isRead ?
+        notification.isDismissible && !isRead ? (
           <Button
             variant="link"
             intent="brand"
@@ -59,7 +59,7 @@ export const Notification = ({ notification }: NotificationProps) => {
           >
             Mark as read
           </Button>
-        : undefined
+        ) : undefined
       }
     />
   );

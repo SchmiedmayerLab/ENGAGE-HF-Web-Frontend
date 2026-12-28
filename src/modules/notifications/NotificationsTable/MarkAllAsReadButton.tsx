@@ -60,7 +60,9 @@ export const MarkAllAsReadButton = ({
     </Button>
   );
 
-  return !hasDismissibleNotifications ?
-      <Tooltip tooltip="No unread notifications">{button}</Tooltip>
-    : button;
+  return !hasDismissibleNotifications ? (
+    <Tooltip tooltip="No unread notifications">{button}</Tooltip>
+  ) : (
+    button
+  );
 };

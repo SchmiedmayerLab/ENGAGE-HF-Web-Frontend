@@ -73,9 +73,8 @@ export const getUnitOfObservationType = (
   currentUnit?: string,
 ) => {
   const newUnits = getObservationTypeUnits(type);
-  const existingUnit =
-    currentUnit ?
-      newUnits?.find((unit) => unit.unit === currentUnit)
+  const existingUnit = currentUnit
+    ? newUnits?.find((unit) => unit.unit === currentUnit)
     : undefined;
   const newUnit = existingUnit ?? newUnits?.at(0);
   if (!newUnit) throw new Error("Observation units cannot be empty");

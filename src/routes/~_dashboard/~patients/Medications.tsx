@@ -176,11 +176,12 @@ export const Medications = ({
         prefix="Saving medications failed. "
         formError={form.formError}
       />
-      {formValues.medications.length === 0 ?
+      {formValues.medications.length === 0 ? (
         <StateContainer>
           <EmptyState entityName="medications" />
         </StateContainer>
-      : <Table className="table-fixed">
+      ) : (
+        <Table className="table-fixed">
           <TableHeader>
             <TableRow isHoverable={false}>
               <TableCell>Medication</TableCell>
@@ -198,9 +199,8 @@ export const Medications = ({
               const selectedMedication = medicationsMap.get(
                 medicationValue.medication,
               );
-              const selectedDrug =
-                isDrugSelected ?
-                  selectedMedication?.drugs.find(
+              const selectedDrug = isDrugSelected
+                ? selectedMedication?.drugs.find(
                     (drug) => drug.id === medicationValue.drug,
                   )
                 : undefined;
@@ -406,7 +406,7 @@ export const Medications = ({
             })}
           </TableBody>
         </Table>
-      }
+      )}
     </Card>
   );
 };

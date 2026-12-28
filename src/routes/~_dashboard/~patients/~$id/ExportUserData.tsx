@@ -39,9 +39,11 @@ export const ExportUserData = ({
     </Button>
   );
 
-  return resourceType === "invitation" ?
-      <Tooltip tooltip="This user has not logged in to the application yet">
-        {button}
-      </Tooltip>
-    : button;
+  return resourceType === "invitation" ? (
+    <Tooltip tooltip="This user has not logged in to the application yet">
+      {button}
+    </Tooltip>
+  ) : (
+    button
+  );
 };

@@ -64,11 +64,11 @@ export const createSharedUserColumns = <User extends SharedUser>() => {
     disabled: columnHelper.accessor((user) => user.disabled, {
       header: "Disabled",
       cell: (props) =>
-        props.row.original.disabled ?
+        props.row.original.disabled ? (
           <span className="flex items-center gap-2">
             <ShieldX className="size-5" /> Disabled
           </span>
-        : null,
+        ) : null,
     }),
   };
 };

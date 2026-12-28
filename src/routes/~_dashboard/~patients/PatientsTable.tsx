@@ -71,9 +71,9 @@ export const PatientsTable = ({ data, ...props }: PatientsDataTableProps) => {
   const user = useUser();
   const visibleColumns = useMemo(
     () =>
-      user.user.type === UserType.admin ?
-        columns
-      : columns.filter((column) => column.id !== userColumnIds.organization),
+      user.user.type === UserType.admin
+        ? columns
+        : columns.filter((column) => column.id !== userColumnIds.organization),
     [user.user.type],
   );
   return (

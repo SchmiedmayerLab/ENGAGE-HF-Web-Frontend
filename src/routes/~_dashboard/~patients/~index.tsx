@@ -78,12 +78,12 @@ const ExportOrganizationData = () => {
     }
   };
 
-  return isUserRole([UserType.admin, UserType.owner]) ?
-      <Button variant="subtle" onClick={exportData} isPending={isPending}>
-        <DownloadIcon />
-        Export Patients Data
-      </Button>
-    : null;
+  return isUserRole([UserType.admin, UserType.owner]) ? (
+    <Button variant="subtle" onClick={exportData} isPending={isPending}>
+      <DownloadIcon />
+      Export Patients Data
+    </Button>
+  ) : null;
 };
 
 const PatientsPage = () => {
