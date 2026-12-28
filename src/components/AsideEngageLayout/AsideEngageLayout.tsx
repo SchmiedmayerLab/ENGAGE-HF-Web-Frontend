@@ -29,14 +29,14 @@ export const AsideEngageLayout = ({ children }: AsideEngageLayoutProps) => (
         <LogoType className="h-auto w-48" />
       </div>
       <img
-        src="/stanfordmedicine-light.png"
+        src="/stanfordmedicine-light.svg"
         alt="Stanford Medicine"
-        className="theme-light-only w-72"
+        className="theme-light-only w-48"
       />
       <img
-        src="/stanfordmedicine-dark.png"
+        src="/stanfordmedicine-dark.svg"
         alt="Stanford Medicine"
-        className="theme-dark-only w-72"
+        className="theme-dark-only w-48"
       />
     </AsideBrandLayoutAside>
     <AsideBrandLayoutMain>{children}</AsideBrandLayoutMain>
