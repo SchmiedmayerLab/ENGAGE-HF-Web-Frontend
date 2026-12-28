@@ -38,8 +38,9 @@ export const YourPatientsCard = () => {
       />
       <Button
         asChild
-        variant="ghostPrimary"
-        className="hover:bg-accent/50! h-16! w-full rounded-none! border-t"
+        variant="ghost"
+        intent="brand"
+        className="h-16 w-full rounded-none border-t"
       >
         <Link to={routes.patients.index}>View all patients</Link>
       </Button>

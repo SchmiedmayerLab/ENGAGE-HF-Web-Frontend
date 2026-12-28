@@ -16,12 +16,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@schmiedmayerlab/grove-design-system/components/Select";
+import type { UserInfo } from "@schmiedmayerlab/grove-design-system/firebase";
 import {
   Field,
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import type { UserInfo } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { z } from "zod";
 import type { Organization, User } from "@/modules/firebase/models";
 import { useUser } from "@/modules/firebase/UserProvider";

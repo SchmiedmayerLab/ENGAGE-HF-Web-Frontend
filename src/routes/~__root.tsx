@@ -28,14 +28,31 @@ const routerProps: ComponentProps<typeof GroveProvider>["router"] = {
   Link: ({ href, ...props }) => <Link to={href} {...props} />,
 };
 
+// The green of ENGAGE-HF, dark enough for white text on it in the light theme.
+const themes: ComponentProps<typeof GroveProvider>["themes"] = {
+  light: {
+    "color-brand-solid": "rgb(35 122 59)",
+    "color-brand-text": "rgb(35 122 59)",
+    "color-focus": "rgb(35 122 59)",
+  },
+  dark: {
+    "color-brand-solid": "rgb(74 222 128)",
+    "color-brand-on-solid": "rgb(5 46 22)",
+    "color-brand-text": "rgb(74 222 128)",
+    "color-focus": "rgb(74 222 128)",
+  },
+};
+
 const Root = () => (
   <AuthProvider>
-    <GroveProvider router={routerProps} colorScheme="system">
+    <GroveProvider
+      router={routerProps}
+      colorScheme="system"
+      themes={themes}
+      defaultIntent="brand"
+    >
       <ReactQueryClientProvider>
-        {/* base.css colors the body, which sits outside the provider's theme scope. */}
-        <div className="bg-surface min-h-screen">
-          <Outlet />
-        </div>
+        <Outlet />
         <Toaster />
       </ReactQueryClientProvider>
     </GroveProvider>

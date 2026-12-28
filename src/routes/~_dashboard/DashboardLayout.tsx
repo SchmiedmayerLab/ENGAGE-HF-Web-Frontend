@@ -6,7 +6,7 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { getUserInfo } from "@schmiedmayerlab/grove-design-system/modules/auth";
+import { getUserInfo } from "@schmiedmayerlab/grove-design-system/firebase";
 import {
   DashboardLayout as DashboardLayoutBase,
   type DashboardLayoutProps as DashboardLayoutPropsBase,
@@ -33,9 +33,9 @@ export const DashboardLayout = (props: DashboardLayoutProps) => {
         <>
           <Link
             to="/"
-            className="interactive-opacity flex-center w-full gap-4 px-2 pt-4 xl:px-8"
+            className="interactive-opacity flex w-full items-center justify-center gap-4 px-2 pt-4 xl:px-8"
           >
-            <Logo className="text-primary w-8" />
+            <Logo className="text-brand-text w-8" />
             <LogoType className="hidden h-auto! w-full! xl:block" />
           </Link>
           <nav className="mt-9 flex flex-col gap-1 xl:w-full">

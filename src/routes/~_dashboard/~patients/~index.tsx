@@ -79,7 +79,7 @@ const ExportOrganizationData = () => {
   };
 
   return isUserRole([UserType.admin, UserType.owner]) ?
-      <Button variant="secondary" onClick={exportData} isPending={isPending}>
+      <Button variant="subtle" onClick={exportData} isPending={isPending}>
         <DownloadIcon />
         Export Patients Data
       </Button>

@@ -22,9 +22,9 @@ interface AsideEngageLayoutProps {
 export const AsideEngageLayout = ({ children }: AsideEngageLayoutProps) => (
   <AsideBrandLayoutRoot>
     <AsideBrandLayoutAside>
-      <div className="flex-center text-primary gap-6">
-        <div className="flex-center bg-primary size-20 rounded-lg">
-          <Logo className="w-10 text-white" />
+      <div className="text-brand-text flex items-center justify-center gap-6">
+        <div className="bg-brand-solid flex size-20 items-center justify-center rounded-lg">
+          <Logo className="text-brand-on-solid w-10" />
         </div>
         <LogoType className="h-auto w-48" />
       </div>

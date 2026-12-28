@@ -48,20 +48,19 @@ export const MarkAllAsReadButton = ({
     onSuccess: invalidateUserNotifications,
   });
 
-  return (
-    <Tooltip
-      tooltip="No unread notifications"
-      open={hasDismissibleNotifications ? false : undefined}
+  const button = (
+    <Button
+      size="sm"
+      onClick={() => markNotificationsAsRead.mutate()}
+      isPending={markNotificationsAsRead.isPending}
+      disabled={!hasDismissibleNotifications}
+      className="disabled:pointer-events-auto"
     >
-      <Button
-        size="sm"
-        onClick={() => markNotificationsAsRead.mutate()}
-        isPending={markNotificationsAsRead.isPending}
-        disabled={!hasDismissibleNotifications}
-        className="disabled:pointer-events-auto"
-      >
-        Mark all as read
-      </Button>
-    </Tooltip>
+      Mark all as read
+    </Button>
   );
+
+  return !hasDismissibleNotifications ?
+      <Tooltip tooltip="No unread notifications">{button}</Tooltip>
+    : button;
 };

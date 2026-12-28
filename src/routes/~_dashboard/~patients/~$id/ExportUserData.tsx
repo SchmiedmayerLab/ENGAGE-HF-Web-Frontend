@@ -25,22 +25,23 @@ export const ExportUserData = ({
 }: ExportUserDataProps) => {
   const downloadPatientData = useDownloadPatientData();
 
-  return (
-    <Tooltip
-      open={resourceType === "invitation" ? undefined : false}
-      tooltip="This user has not logged in to the application yet"
+  const button = (
+    <Button
+      type="submit"
+      variant="subtle"
+      disabled={resourceType === "invitation"}
+      onClick={() => downloadPatientData.mutateAsync({ userId, userName })}
+      className="disabled:pointer-events-auto"
+      isPending={downloadPatientData.isPending}
     >
-      <Button
-        type="submit"
-        variant="secondary"
-        disabled={resourceType === "invitation"}
-        onClick={() => downloadPatientData.mutateAsync({ userId, userName })}
-        className="disabled:pointer-events-auto"
-        isPending={downloadPatientData.isPending}
-      >
-        <Download />
-        Export Data
-      </Button>
-    </Tooltip>
+      <Download />
+      Export Data
+    </Button>
   );
+
+  return resourceType === "invitation" ?
+      <Tooltip tooltip="This user has not logged in to the application yet">
+        {button}
+      </Tooltip>
+    : button;
 };

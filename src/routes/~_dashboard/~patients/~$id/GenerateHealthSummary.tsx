@@ -25,22 +25,23 @@ export const GenerateHealthSummary = ({
 }: GenerateHealthSummaryProps) => {
   const downloadHealthSummary = useDownloadPatientHealthSummary();
 
-  return (
-    <Tooltip
-      open={resourceType === "invitation" ? undefined : false}
-      tooltip="This user has not logged in to the application yet"
+  const button = (
+    <Button
+      type="submit"
+      variant="subtle"
+      disabled={resourceType === "invitation"}
+      onClick={() => downloadHealthSummary.mutateAsync({ userId, userName })}
+      className="disabled:pointer-events-auto"
+      isPending={downloadHealthSummary.isPending}
     >
-      <Button
-        type="submit"
-        variant="secondary"
-        disabled={resourceType === "invitation"}
-        onClick={() => downloadHealthSummary.mutateAsync({ userId, userName })}
-        className="disabled:pointer-events-auto"
-        isPending={downloadHealthSummary.isPending}
-      >
-        <FileUser />
-        Export Health Summary
-      </Button>
-    </Tooltip>
+      <FileUser />
+      Export Health Summary
+    </Button>
   );
+
+  return resourceType === "invitation" ?
+      <Tooltip tooltip="This user has not logged in to the application yet">
+        {button}
+      </Tooltip>
+    : button;
 };

@@ -52,8 +52,9 @@ export const Notification = ({ notification }: NotificationProps) => {
         notification.isDismissible && !isRead ?
           <Button
             variant="link"
+            intent="brand"
             size="xs"
-            className="pl-0!"
+            className="pl-0"
             onClick={() => markNotificationAsRead.mutate()}
           >
             Mark as read

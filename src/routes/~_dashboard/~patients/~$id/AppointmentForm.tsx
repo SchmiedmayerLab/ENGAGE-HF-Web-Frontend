@@ -73,6 +73,12 @@ export const AppointmentForm = ({
             mode="single"
             selected={field.value}
             onSelect={(date) => field.onChange(date)}
+            id={field.id}
+            ref={field.ref}
+            onBlur={field.onBlur}
+            aria-invalid={field["aria-invalid"]}
+            aria-describedby={field["aria-describedby"]}
+            aria-labelledby={field["aria-labelledby"]}
             defaultMonth={field.value}
             hidden={{
               before: new Date(),

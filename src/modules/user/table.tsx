@@ -7,9 +7,9 @@
 //
 
 import { CopyText } from "@schmiedmayerlab/grove-design-system/components/CopyText";
+import { createDataTableColumnHelper } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
 import type { Nil } from "@schmiedmayerlab/grove-design-system/utils/misc";
-import { createColumnHelper } from "@tanstack/table-core";
 import { Mail, ShieldX } from "lucide-react";
 
 export interface SharedUser {
@@ -26,7 +26,7 @@ export const userColumnIds = {
 };
 
 export const createSharedUserColumns = <User extends SharedUser>() => {
-  const columnHelper = createColumnHelper<User>();
+  const columnHelper = createDataTableColumnHelper<User>();
   return {
     id: columnHelper.accessor(
       (user) =>
@@ -39,7 +39,7 @@ export const createSharedUserColumns = <User extends SharedUser>() => {
             return (
               <Tooltip tooltip="User hasn't logged in yet">
                 <div className="flex items-center gap-2">
-                  <Mail className="text-muted-foreground size-5" />
+                  <Mail className="text-foreground-muted size-5" />
                   Invitation
                 </div>
               </Tooltip>

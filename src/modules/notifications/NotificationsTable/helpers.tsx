@@ -6,10 +6,10 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { createColumnHelper } from "@tanstack/table-core";
+import { createDataTableColumnHelper } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import type { UserMessage } from "@/modules/firebase/models";
 
-export const columnHelper = createColumnHelper<UserMessage>();
+export const columnHelper = createDataTableColumnHelper<UserMessage>();
 
 export const columnIds = {
   isRead: "isRead",

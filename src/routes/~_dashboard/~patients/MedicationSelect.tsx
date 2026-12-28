@@ -26,7 +26,7 @@ export const MedicationSelect = ({
   ...props
 }: MedicationSelectProps) => (
   <Select search {...props}>
-    <SelectTrigger>
+    <SelectTrigger aria-label="Medication">
       <SelectValue placeholder="Medication" />
     </SelectTrigger>
     <SelectContent>

@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@schmiedmayerlab/engagehf-models": "^0.14.0",
-    "@schmiedmayerlab/grove-design-system": "^0.1.1",
+    "@schmiedmayerlab/grove-design-system": "0.2.0-alpha.4",
     "@t3-oss/env-core": "^0.13.10",
     "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "^1.166.3",
@@ -36,7 +36,6 @@
     "es-toolkit": "^1.53.1",
     "firebase": "^13.5.1",
     "lucide-react": "^1.94.0",
-    "next-intl": "^4",
     "react": "^19",
     "react-dom": "^19",
     "uuid": "^14.0.3",
@@ -50,7 +49,6 @@
     "@tanstack/router-plugin": "^1.166.3",
     "@testing-library/jest-dom": "^8",
     "@testing-library/react": "^16",
-    "@total-typescript/ts-reset": "^0.6.1",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -71,16 +69,10 @@
   },
   "//": {
     "overrides": [
-      "@schmiedmayerlab/grove-design-system requires firebase 12, whose Firestore client pins a @grpc/grpc-js version affected by GHSA-m9gg-hp2v-232j. The override also keeps a single Firebase SDK in the app. Remove once a release allows firebase 13.",
-      "@schmiedmayerlab/grove-design-system pins zod 4.4.3, affected by GHSA-mrhx-c7xc-m3w5. Remove once a release allows zod 4.6.6 or newer.",
       "archiver and exegesis, used by firebase-tools, require glob 10, which is affected by GHSA-3g3m-2fjr-6pw4 and uses minimatch 9, affected by GHSA-c859-jr93-m5j4. Remove once they allow glob 14."
     ]
   },
   "overrides": {
-    "@schmiedmayerlab/grove-design-system": {
-      "firebase": "$firebase",
-      "zod": "$zod"
-    },
     "firebase-tools": {
       "glob": "^14.0.6"
     }

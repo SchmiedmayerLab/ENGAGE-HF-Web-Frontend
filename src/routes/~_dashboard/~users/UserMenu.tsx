@@ -9,8 +9,8 @@
 import { deleteDoc } from "@firebase/firestore";
 import { RowDropdownMenu } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { DropdownMenuItem } from "@schmiedmayerlab/grove-design-system/components/DropdownMenu";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { ConfirmDeleteDialog } from "@schmiedmayerlab/grove-design-system/molecules/ConfirmDeleteDialog";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { useOpenState } from "@schmiedmayerlab/grove-design-system/utils/useOpenState";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Pencil, Trash } from "lucide-react";

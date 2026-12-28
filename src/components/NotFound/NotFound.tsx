@@ -30,5 +30,7 @@ export const NotFound = (props: NotFoundProps) => {
       >
         {notFound}
       </DashboardLayout>
-    : <div className="flex-center min-h-screen">{notFound}</div>;
+    : <div className="flex min-h-screen items-center justify-center">
+        {notFound}
+      </div>;
 };

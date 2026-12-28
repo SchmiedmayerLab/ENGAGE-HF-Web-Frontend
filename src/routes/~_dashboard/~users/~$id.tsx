@@ -9,8 +9,8 @@
 import { updateDoc } from "@firebase/firestore";
 import { UserType } from "@schmiedmayerlab/engagehf-models";
 import { toast } from "@schmiedmayerlab/grove-design-system/components/Toaster";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { PageTitle } from "@schmiedmayerlab/grove-design-system/molecules/DashboardLayout";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { Users } from "lucide-react";
 import { NotFound } from "@/components/NotFound";

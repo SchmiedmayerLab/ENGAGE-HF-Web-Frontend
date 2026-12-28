@@ -20,15 +20,13 @@ import {
 } from "@schmiedmayerlab/grove-design-system/components/Select";
 import { SideLabel } from "@schmiedmayerlab/grove-design-system/components/SideLabel";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
+import type { UserInfo } from "@schmiedmayerlab/grove-design-system/firebase";
 import {
   Field,
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import {
-  getUserName,
-  type UserInfo,
-} from "@schmiedmayerlab/grove-design-system/modules/auth";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { z } from "zod";
 import type { User } from "@/modules/firebase/models";
 import type { ResourceType } from "@/modules/firebase/utils";
@@ -158,6 +156,12 @@ export const PatientForm = ({
               mode="single"
               selected={field.value}
               onSelect={(date) => field.onChange(date)}
+              id={field.id}
+              ref={field.ref}
+              onBlur={field.onBlur}
+              aria-invalid={field["aria-invalid"]}
+              aria-describedby={field["aria-describedby"]}
+              aria-labelledby={field["aria-labelledby"]}
               defaultMonth={field.value}
               endMonth={new Date()}
               hidden={{

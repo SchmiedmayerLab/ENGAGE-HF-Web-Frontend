@@ -13,14 +13,14 @@ import {
   CardTitle,
 } from "@schmiedmayerlab/grove-design-system/components/Card";
 import {
+  createDataTableColumnHelper,
   DataTable,
   dateTimeColumn,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { combineQueries } from "@schmiedmayerlab/grove-design-system/utils/query";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { createColumnHelper } from "@tanstack/table-core";
 import { addWeeks, isBefore, isFuture } from "date-fns";
 import { Info } from "lucide-react";
 import { useMemo } from "react";
@@ -77,14 +77,14 @@ export const UpcomingAppointmentsCard = () => {
   }, [patients, appointmentsQuery.data, appointmentsQuery.isSuccess]);
 
   const columnHelper =
-    createColumnHelper<(typeof upcomingAppointments)[number]>();
+    createDataTableColumnHelper<(typeof upcomingAppointments)[number]>();
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Upcoming Appointments</CardTitle>
         <Tooltip tooltip="Appointments with patients assigned to you within upcoming next 2 weeks">
-          <Info className="text-muted-foreground size-5" />
+          <Info className="text-foreground-muted size-5" />
         </Tooltip>
       </CardHeader>
       <DataTable

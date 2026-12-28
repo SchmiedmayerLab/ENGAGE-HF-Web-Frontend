@@ -15,9 +15,9 @@ import {
   TabsTrigger,
 } from "@schmiedmayerlab/grove-design-system/components/Tabs";
 import { toast } from "@schmiedmayerlab/grove-design-system/components/Toaster";
-import { getUserName } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { PageTitle } from "@schmiedmayerlab/grove-design-system/molecules/DashboardLayout";
 import { syncData } from "@schmiedmayerlab/grove-design-system/utils/data";
+import { getUserName } from "@schmiedmayerlab/grove-design-system/utils/getUserName";
 import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { Contact } from "lucide-react";
 import { z } from "zod";

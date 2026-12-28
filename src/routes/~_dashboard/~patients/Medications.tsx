@@ -163,7 +163,7 @@ export const Medications = ({
   return (
     <Card>
       <header className="my-4 flex justify-end gap-2 px-4">
-        <Button size="sm" variant="secondary" onClick={addMedication}>
+        <Button size="sm" variant="subtle" onClick={addMedication}>
           <Plus />
           Add medication
         </Button>
@@ -272,7 +272,7 @@ export const Medications = ({
                           }}
                           {...field}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Drug">
                             <SelectValue placeholder="Drug" />
                           </SelectTrigger>
                           <SelectContent>
@@ -303,7 +303,7 @@ export const Medications = ({
                           }
                           value={String(field.value)}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Quantity">
                             <SelectValue placeholder="Quantity" />
                           </SelectTrigger>
                           <SelectContent>
@@ -336,7 +336,7 @@ export const Medications = ({
                           }
                           value={String(field.value)}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger aria-label="Frequency">
                             <SelectValue placeholder="Frequency" />
                           </SelectTrigger>
                           <SelectContent>
@@ -397,7 +397,7 @@ export const Medications = ({
                         variant="ghost"
                         onClick={removeMedication}
                       >
-                        <Trash className="text-destructive size-4" />
+                        <Trash className="text-danger-text size-4" />
                       </Button>
                     </Tooltip>
                   </TableCell>
