@@ -14,9 +14,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@schmiedmayerlab/grove-design-system/components/Select";
-import { type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { parseLocalizedText } from "@/modules/firebase/localizedText";
-import { type MedicationsData } from "@/routes/~_dashboard/~patients/utils";
+import type { MedicationsData } from "@/routes/~_dashboard/~patients/utils";
 
 interface MedicationSelectProps
   extends MedicationsData, Omit<ComponentProps<typeof Select>, "children"> {}

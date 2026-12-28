@@ -21,9 +21,9 @@ import {
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import { type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { z } from "zod";
-import { type Appointment } from "@/routes/~_dashboard/~patients/utils";
+import type { Appointment } from "@/routes/~_dashboard/~patients/utils";
 
 export const appointmentFormSchema = z.object({
   start: z.date(),

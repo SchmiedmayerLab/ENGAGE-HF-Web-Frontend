@@ -21,9 +21,9 @@ import {
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import { type UserInfo } from "@schmiedmayerlab/grove-design-system/modules/auth";
+import type { UserInfo } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { z } from "zod";
-import { type Organization, type User } from "@/modules/firebase/models";
+import type { Organization, User } from "@/modules/firebase/models";
 import { useUser } from "@/modules/firebase/UserProvider";
 
 export const userFormSchema = z

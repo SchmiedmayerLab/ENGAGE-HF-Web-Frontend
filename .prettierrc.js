@@ -6,6 +6,8 @@
 // SPDX-License-Identifier: MIT
 //
 
-const { prettierConfig } = require("@schmiedmayerlab/grove-configurations");
+const {
+  prettierConfig,
+} = require("@schmiedmayerlab/grove-configurations/prettier");
 
 module.exports = prettierConfig;

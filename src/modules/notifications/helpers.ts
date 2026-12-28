@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import { type UserMessage } from "@/modules/firebase/models";
+import type { UserMessage } from "@/modules/firebase/models";
 import { routes } from "@/modules/routes";
-import { type PatientPageTab } from "@/routes/~_dashboard/~patients/~$id/~index";
+import type { PatientPageTab } from "@/routes/~_dashboard/~patients/~$id/~index";
 
 export const isMessageRead = (message: UserMessage) => !!message.completionDate;
 

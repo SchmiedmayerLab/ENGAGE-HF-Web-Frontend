@@ -8,7 +8,7 @@
 
 import { CopyText } from "@schmiedmayerlab/grove-design-system/components/CopyText";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
-import { type Nil } from "@schmiedmayerlab/grove-design-system/utils/misc";
+import type { Nil } from "@schmiedmayerlab/grove-design-system/utils/misc";
 import { createColumnHelper } from "@tanstack/table-core";
 import { Mail, ShieldX } from "lucide-react";
 

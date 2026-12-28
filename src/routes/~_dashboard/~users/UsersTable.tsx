@@ -11,7 +11,7 @@ import {
   DataTable,
   type DataTableProps,
 } from "@schmiedmayerlab/grove-design-system/components/DataTable";
-import { type RequiredSome } from "@schmiedmayerlab/grove-design-system/utils/misc";
+import type { RequiredSome } from "@schmiedmayerlab/grove-design-system/utils/misc";
 import { createColumnHelper } from "@tanstack/table-core";
 import { useMemo } from "react";
 import { stringifyType } from "@/modules/firebase/role";
@@ -19,7 +19,7 @@ import { useUser } from "@/modules/firebase/UserProvider";
 import { routes } from "@/modules/routes";
 import { createSharedUserColumns, userColumnIds } from "@/modules/user/table";
 import { UserMenu } from "@/routes/~_dashboard/~users/UserMenu";
-import { type User } from "@/routes/~_dashboard/~users/~index";
+import type { User } from "@/routes/~_dashboard/~users/~index";
 import { useNavigateOrOpen } from "@/utils/useNavigateOrOpen";
 
 const columnHelper = createColumnHelper<User>();

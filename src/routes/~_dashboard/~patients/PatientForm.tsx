@@ -30,8 +30,8 @@ import {
   type UserInfo,
 } from "@schmiedmayerlab/grove-design-system/modules/auth";
 import { z } from "zod";
-import { type User } from "@/modules/firebase/models";
-import { type ResourceType } from "@/modules/firebase/utils";
+import type { User } from "@/modules/firebase/models";
+import type { ResourceType } from "@/modules/firebase/utils";
 
 export const getPatientFormSchema = (isEmailRequired: boolean) =>
   z.object({

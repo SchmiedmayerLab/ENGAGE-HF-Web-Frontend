@@ -10,7 +10,7 @@ import { UserType } from "@schmiedmayerlab/engagehf-models";
 import { queryOptions } from "@tanstack/react-query";
 import { query, where } from "firebase/firestore";
 import { docRefs, getCurrentUser, refs } from "@/modules/firebase/app";
-import { type Invitation, type Organization } from "@/modules/firebase/models";
+import type { Invitation, Organization } from "@/modules/firebase/models";
 import { mapAuthData } from "@/modules/firebase/user";
 import {
   getDocData,

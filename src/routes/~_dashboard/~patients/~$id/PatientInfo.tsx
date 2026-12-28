@@ -16,8 +16,8 @@ import {
   FileInput,
   RefreshCw,
 } from "lucide-react";
-import { type ReactNode } from "react";
-import { type PatientInfo as PatientInfoData } from "@/routes/~_dashboard/~patients/utils";
+import type { ReactNode } from "react";
+import type { PatientInfo as PatientInfoData } from "@/routes/~_dashboard/~patients/utils";
 
 interface InfoRowProps {
   icon?: ReactNode;

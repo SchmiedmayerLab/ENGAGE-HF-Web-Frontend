@@ -23,7 +23,7 @@ import {
   useDownloadPatientHealthSummary,
 } from "@/modules/user/patients";
 import { ToggleUserDisabled } from "@/modules/user/ToggleUserDisabled";
-import { type Patient } from "@/routes/~_dashboard/~patients/~index";
+import type { Patient } from "@/routes/~_dashboard/~patients/~index";
 
 interface PatientMenuProps {
   patient: Patient;

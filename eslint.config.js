@@ -8,7 +8,7 @@
 
 const {
   getEslintReactConfig,
-} = require("@schmiedmayerlab/grove-configurations");
+} = require("@schmiedmayerlab/grove-configurations/eslint");
 
 module.exports = [
   // The backend submodule lints itself with its own configuration.

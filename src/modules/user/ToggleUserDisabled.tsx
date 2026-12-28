@@ -13,7 +13,7 @@ import { useRouter } from "@tanstack/react-router";
 import { ShieldX, ShieldCheck } from "lucide-react";
 import { callables } from "@/modules/firebase/app";
 import { useUser } from "@/modules/firebase/UserProvider";
-import { type SharedUser } from "@/modules/user/table";
+import type { SharedUser } from "@/modules/user/table";
 
 interface ToggleUserDisabledProps {
   user: SharedUser;

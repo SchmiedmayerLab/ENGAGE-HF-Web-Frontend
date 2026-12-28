@@ -9,7 +9,7 @@
 import { Button } from "@schmiedmayerlab/grove-design-system/components/Button";
 import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip";
 import { FileUser } from "lucide-react";
-import { type ResourceType } from "@/modules/firebase/utils";
+import type { ResourceType } from "@/modules/firebase/utils";
 import { useDownloadPatientHealthSummary } from "@/modules/user/patients";
 
 interface GenerateHealthSummaryProps {

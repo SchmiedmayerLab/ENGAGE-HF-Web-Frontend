@@ -11,7 +11,7 @@ import {
   AsideBrandLayoutMain,
   AsideBrandLayoutRoot,
 } from "@schmiedmayerlab/grove-design-system/molecules/AsideBrandLayout";
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Logo } from "@/components/icons/Logo";
 import { LogoType } from "@/components/icons/LogoType";
 

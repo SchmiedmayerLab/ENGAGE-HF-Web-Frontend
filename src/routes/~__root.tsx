@@ -14,7 +14,7 @@ import {
   Outlet,
   redirect,
 } from "@tanstack/react-router";
-import { type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { auth } from "@/modules/firebase/app";
 import {
   AuthProvider,

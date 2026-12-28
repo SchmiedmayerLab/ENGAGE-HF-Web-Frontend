@@ -6,9 +6,9 @@
 // SPDX-License-Identifier: MIT
 //
 
-import {
-  type GetUsersInformationInput,
-  type UserInformation,
+import type {
+  GetUsersInformationInput,
+  UserInformation,
 } from "@schmiedmayerlab/engagehf-models";
 import { chunk } from "es-toolkit";
 import { callables } from "@/modules/firebase/app";

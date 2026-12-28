@@ -6,22 +6,22 @@
 // SPDX-License-Identifier: MIT
 //
 
-import {
-  type fhirAllergyIntoleranceConverter,
-  type fhirAppointmentConverter,
-  type fhirCodingConverter,
-  type fhirElementConverter,
-  type fhirMedicationConverter,
-  type fhirMedicationRequestConverter,
-  type fhirObservationConverter,
-  type fhirQuestionnaireResponseConverter,
-  type fhirResourceConverter,
-  type InferEncoded,
-  type invitationConverter,
-  type medicationClassConverter,
-  type organizationConverter,
-  type userConverter,
-  type userMessageConverter,
+import type {
+  fhirAllergyIntoleranceConverter,
+  fhirAppointmentConverter,
+  fhirCodingConverter,
+  fhirElementConverter,
+  fhirMedicationConverter,
+  fhirMedicationRequestConverter,
+  fhirObservationConverter,
+  fhirQuestionnaireResponseConverter,
+  fhirResourceConverter,
+  InferEncoded,
+  invitationConverter,
+  medicationClassConverter,
+  organizationConverter,
+  userConverter,
+  userMessageConverter,
 } from "@schmiedmayerlab/engagehf-models";
 
 export type Organization = InferEncoded<typeof organizationConverter> & {

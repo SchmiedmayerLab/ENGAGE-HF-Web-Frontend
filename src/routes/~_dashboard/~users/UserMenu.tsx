@@ -18,7 +18,7 @@ import { callables, docRefs } from "@/modules/firebase/app";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { routes } from "@/modules/routes";
 import { ToggleUserDisabled } from "@/modules/user/ToggleUserDisabled";
-import { type User } from "@/routes/~_dashboard/~users/~index";
+import type { User } from "@/routes/~_dashboard/~users/~index";
 
 interface UserMenuProps {
   user: User;

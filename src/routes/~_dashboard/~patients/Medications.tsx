@@ -45,7 +45,7 @@ import { v4 as uuid } from "uuid";
 import { z } from "zod";
 import { useMedicationsMap } from "@/routes/~_dashboard/~patients/clientUtils";
 import { MedicationSelect } from "@/routes/~_dashboard/~patients/MedicationSelect";
-import { type MedicationsData } from "@/routes/~_dashboard/~patients/utils";
+import type { MedicationsData } from "@/routes/~_dashboard/~patients/utils";
 
 export const quantityOptions = [
   { label: "0.25 tbl.", value: 0.25 },

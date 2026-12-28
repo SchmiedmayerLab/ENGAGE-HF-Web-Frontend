@@ -19,9 +19,9 @@ import {
 } from "@schmiedmayerlab/grove-design-system/components/Select";
 import { createColumnHelper, type Table } from "@tanstack/table-core";
 import { useMemo } from "react";
-import {
-  type MeasurementItem,
-  type MeasurementsData,
+import type {
+  MeasurementItem,
+  MeasurementsData,
 } from "@/routes/~_dashboard/~patients/utils";
 
 const columnIds = {

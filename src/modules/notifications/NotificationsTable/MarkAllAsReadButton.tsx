@@ -11,7 +11,7 @@ import { Tooltip } from "@schmiedmayerlab/grove-design-system/components/Tooltip
 import { useMutation } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { callables } from "@/modules/firebase/app";
-import { type UserMessage } from "@/modules/firebase/models";
+import type { UserMessage } from "@/modules/firebase/models";
 import { useUser } from "@/modules/firebase/UserProvider";
 import { isMessageRead } from "@/modules/notifications/helpers";
 import { useNotificationActions } from "@/modules/notifications/queries";

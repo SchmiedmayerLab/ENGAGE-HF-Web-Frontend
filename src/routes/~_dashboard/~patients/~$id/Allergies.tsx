@@ -32,11 +32,7 @@ import {
   AllergyFormDialog,
   type AllergyFormSchema,
 } from "@/routes/~_dashboard/~patients/~$id/AllergyForm";
-import {
-  type AllergiesData,
-  type Allergy,
-  type MedicationsData,
-} from "../utils";
+import type { AllergiesData, Allergy, MedicationsData } from "../utils";
 
 interface AllergiesProps extends AllergiesData, MedicationsData {}
 

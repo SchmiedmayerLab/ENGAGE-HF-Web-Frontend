@@ -14,7 +14,7 @@ import {
   parseLocalizedText,
   parseNilLocalizedText,
 } from "@/modules/firebase/localizedText";
-import { type UserMessage } from "@/modules/firebase/models";
+import type { UserMessage } from "@/modules/firebase/models";
 import { useUser } from "@/modules/firebase/UserProvider";
 import {
   isMessageRead,

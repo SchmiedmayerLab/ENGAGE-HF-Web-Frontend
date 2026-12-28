@@ -25,13 +25,13 @@ import {
   FormError,
   useForm,
 } from "@schmiedmayerlab/grove-design-system/forms";
-import { type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { z } from "zod";
 import { AllergyType, stringifyAllergyType } from "@/modules/firebase/allergy";
 import { MedicationSelect } from "@/routes/~_dashboard/~patients/MedicationSelect";
-import {
-  type Allergy,
-  type MedicationsData,
+import type {
+  Allergy,
+  MedicationsData,
 } from "@/routes/~_dashboard/~patients/utils";
 
 export const allergyFormSchema = z.object({

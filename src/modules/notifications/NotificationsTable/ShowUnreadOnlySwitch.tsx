@@ -8,8 +8,8 @@
 
 import { SideLabel } from "@schmiedmayerlab/grove-design-system/components/SideLabel";
 import { Switch } from "@schmiedmayerlab/grove-design-system/components/Switch";
-import { type Table } from "@tanstack/table-core";
-import { type UserMessage } from "@/modules/firebase/models";
+import type { Table } from "@tanstack/table-core";
+import type { UserMessage } from "@/modules/firebase/models";
 import { columnIds } from "./helpers";
 
 interface ShowUnreadOnlySwitchProps {
